@@ -11,4 +11,5 @@ v0.3
 - Add GET-only RESTful interface with JSON returns
 
 v0.4
--  add PUT RESTful capabilities for RTC programming, Screen and LED Counter Reset
+- add PUT RESTful capabilities for RTC programming, Screen and LED Counter Reset
+- Add Resin Sensor
