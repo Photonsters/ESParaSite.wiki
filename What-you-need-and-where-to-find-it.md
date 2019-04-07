@@ -23,7 +23,6 @@ https://www.amazon.com/Makerfocus-ESP8266-Wireless-Transceiver-Compatible/dp/B01
 
 ---
 ### MLX90614ESF GY-906
-
 **GY-906 MLX90614ESF Non-contact Infrared Temperature Sensor Module IIC I2C Serial**
 
 Amazon US Search
@@ -37,7 +36,6 @@ https://www.amazon.com/gp/product/B071VF2RWM/ref=ppx_yo_dt_b_asin_title_o01_s00?
 
 ---
 ### DHT12
-
 **DHT12 Digital Temperature & Humidity Single Bus I2C**  
 _**NOTE: MANY AM2320 sensors (Black case)are included in DHT12 results.  This sensor is **NOT SUPPORTED!!!** Make sure you get the DHT12 (light blue case)._
 
@@ -51,8 +49,7 @@ What Madmag Bought
 https://www.ebay.com/itm/112552937850
 
 ---
-###DS3231 RTC Real-Time Clock
-
+### DS3231 RTC Real-Time Clock
 **DS3231 RTC Real-Time Clock w/ AT24C32 I2C EEPROM Memory Module**  
 _**NOTE: It is important that you choose a Module with an AT24C32 EEPROM chip as it is used to store the Lifetime Counters._
 
@@ -62,31 +59,23 @@ https://www.amazon.com/s?k=DS3231&i=electronics&ref=nb_sb_noss_2
 Aliexpress link
 https://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20190401102331&SearchText=DS3231
 
-
 What Madmag Bought
 https://www.amazon.com/gp/product/B07HWXZZFP/ref=ppx_yo_dt_b_asin_title_o01_s01?ie=UTF8&psc=1
 
-
-
-***LI2032 Rechargable Battery***
-
-2032 Battery Li-Ion Rechargeable Button Cell LR2032/LIR2032/LI2032/ML2032 (****NOT CR2032!!!!!)
-**You may want to source this from a local battery supplier, due to shipping regulations.
-
+---
+### LI2032 Rechargable Battery### 
+**2032 Battery Li-Ion Rechargeable Button Cell LR2032/LIR2032/LI2032/ML2032 (NOT CR2032!!!!!)**  
+_**Note: You may want to source this from a local battery supplier, due to shipping regulations._  ****
 
 Amazon US Search
 https://www.amazon.com/s?k=LI2032&ref=sr_gnr_aps
 
-
 What Madmag Bought
 https://www.amazon.com/gp/product/B07JNJH3WV/ref=ppx_yo_dt_b_asin_title_o05_s00?ie=UTF8&psc=1
 
-
-
-***SI1145***
-
-SI1145 Digital UV Index/IR / Visible Light Sensor
-
+---
+### SI1145
+**SI1145 Digital UV Index/IR/Visible Light Sensor**
 
 Amazon US Search
 https://www.amazon.com/s?k=si1145&ref=nb_sb_noss_2
@@ -97,9 +86,19 @@ https://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20190401103342&Sea
 Adafruit
 https://www.adafruit.com/?q=si1145
 
-
 What Madmag Bought
 https://www.amazon.com/Adafruit-Flora-UV-Index-Sensor/dp/B00SK8NX76/ref=sr_1_6?keywords=si1145&qid=1554143594&s=gateway&sr=8-6
 
+---
+### BME280
+**Temperature Humidity Barometric Pressure Sensor Module with IIC I2C**
+_**NOTE: Be VERY VERY careful as this sensor is easily confused by vendors with the BMP280 (note the "P") which has less functions._
 
+Amazon US Search
+https://www.amazon.com/s?k=BME280&ref=nb_sb_noss_2
 
+AliExpress
+https://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20190407100947&SearchText=BME280
+
+What Madmag Bought
+https://www.amazon.com/gp/product/B07KR24P6P/ref=ppx_yo_dt_b_asin_title_o01_s01?ie=UTF8&psc=1
