@@ -1,6 +1,6 @@
 ## What is ESParaSite?
 
-(ESP)8266-based,(Para)meter logging,with built-in web(Site)
+(ESP)8266-based, (Para)meter logger, with built-in web(Site)
 
 "Parasite" is also an apt name since the ESP board plugs right into the Wifi Board port of the Chitu Printer board!
 
