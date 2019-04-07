@@ -1,6 +1,6 @@
 Welcome to the ESParaSite_TemperatureLogger wiki!
 # ESParaSite Roadmap
-v0.1 - Amebiasis
+v0.1 - Amebiasis - RELEASED
 - Support DHT12 Temp Sensor
 - Support MLX90614 Non-Contact Temp Sensor
 - Support SI1145 UV/Light/IR Sensor
@@ -8,7 +8,7 @@ v0.1 - Amebiasis
 - Proof-of-Concept for Sensor data - dumped to Serial Console
 - Proof-of-Concept for ESP8266 webserver
 
-v0.2 - Bed Bugs
+v0.2 - Bed Bugs - RELEASED
 - Add Support for BME280 Temp Sensor
 - Expose all data via http interface
 - Create http interfaces for sensor groups (i.e. PrintChamber, Optics, Case, Ambient)
