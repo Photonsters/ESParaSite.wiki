@@ -1,7 +1,7 @@
 ## Components needed
 ### The Current Hardware Necessary to assemble an ESParaSite
 
-_While Amazon has a pretty decent selection of these parts in the US  and can get most of them to you quickly if you have prime, many if not most will cost 2x-5x what you can get them off of AliExpress or Ebay for.  I purchased off of Amazon for speed but would suggest an alternate, if you can afford to wait 2-4 weeks for your parts to arrive. -MM_
+_While Amazon has a pretty decent selection of these parts in the US  and can get most of them to you quickly if you have prime, many if not most will cost 2x-5x what you can get them off of AliExpress or Ebay for.  I purchased off of Amazon for speed but would suggest an alternate, if you can afford to wait 2-4 weeks for your parts to arrive. -DMM_
 
 _**NOTE: Please be careful as some components can have multiple names, please follow the pictures in the github for reference.**_
 
@@ -18,7 +18,7 @@ https://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20190401100652&Sea
 Sparkfun
 https://www.sparkfun.com/products/13678
 
-What Madmag Bought
+What DocMadmag Bought
 https://www.amazon.com/Makerfocus-ESP8266-Wireless-Transceiver-Compatible/dp/B01EA3UJJ4/ref=sr_1_3?keywords=esp-01s&qid=1554141809&s=gateway&sr=8-3
 
 ---
@@ -31,7 +31,7 @@ https://www.amazon.com/s?k=Gy-906&ref=nb_sb_noss_2
 AliExpress Search
 https://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20190401101419&SearchText=GY-906
 
-What Madmag Bought
+What DocMadmag Bought
 https://www.amazon.com/gp/product/B071VF2RWM/ref=ppx_yo_dt_b_asin_title_o01_s00?ie=UTF8&psc=1
 
 ---
@@ -45,7 +45,7 @@ https://www.amazon.com/s?k=DHT12&ref=nb_sb_noss_2
 AliExpress Search
 https://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20190401101916&SearchText=DHT12
 
-What Madmag Bought
+What DocMadmag Bought
 https://www.ebay.com/itm/112552937850
 
 ---
@@ -59,7 +59,7 @@ https://www.amazon.com/s?k=DS3231&i=electronics&ref=nb_sb_noss_2
 Aliexpress link
 https://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20190401102331&SearchText=DS3231
 
-What Madmag Bought
+What DocMadmag Bought
 https://www.amazon.com/gp/product/B07HWXZZFP/ref=ppx_yo_dt_b_asin_title_o01_s01?ie=UTF8&psc=1
 
 ---
@@ -70,7 +70,7 @@ _**Note: You may want to source this from a local battery supplier, due to shipp
 Amazon US Search
 https://www.amazon.com/s?k=LI2032&ref=sr_gnr_aps
 
-What Madmag Bought
+What DocMadmag Bought
 https://www.amazon.com/gp/product/B07JNJH3WV/ref=ppx_yo_dt_b_asin_title_o05_s00?ie=UTF8&psc=1
 
 ---
@@ -86,12 +86,12 @@ https://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20190401103342&Sea
 Adafruit
 https://www.adafruit.com/?q=si1145
 
-What Madmag Bought
+What DocMadmag Bought
 https://www.amazon.com/Adafruit-Flora-UV-Index-Sensor/dp/B00SK8NX76/ref=sr_1_6?keywords=si1145&qid=1554143594&s=gateway&sr=8-6
 
 ---
 ### BME280
-**Temperature Humidity Barometric Pressure Sensor Module with IIC I2C**
+**Temperature Humidity Barometric Pressure Sensor Module with IIC I2C**  
 _**NOTE: Be VERY VERY careful as this sensor is easily confused by vendors with the BMP280 (note the "P") which has less functions._
 
 Amazon US Search
@@ -100,5 +100,5 @@ https://www.amazon.com/s?k=BME280&ref=nb_sb_noss_2
 AliExpress
 https://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20190407100947&SearchText=BME280
 
-What Madmag Bought
+What DocMadmag Bought
 https://www.amazon.com/gp/product/B07KR24P6P/ref=ppx_yo_dt_b_asin_title_o01_s01?ie=UTF8&psc=1
