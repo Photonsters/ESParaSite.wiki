@@ -63,7 +63,7 @@ What Madmag Bought
 https://www.amazon.com/gp/product/B07HWXZZFP/ref=ppx_yo_dt_b_asin_title_o01_s01?ie=UTF8&psc=1
 
 ---
-### LI2032 Rechargable Battery### 
+### LI2032 Rechargeable Battery
 **2032 Battery Li-Ion Rechargeable Button Cell LR2032/LIR2032/LI2032/ML2032 (NOT CR2032!!!!!)**  
 _**Note: You may want to source this from a local battery supplier, due to shipping regulations._  ****
 
