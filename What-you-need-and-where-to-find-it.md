@@ -1,10 +1,13 @@
 ## Components needed
+### The Current Hardware Necessary to assemble an ESParaSite
 
-****NOTE: Please be careful as some components can have multiple names, please follow the pictures in the github for reference.
+_While Amazon has a pretty decent selection of these parts in the US  and can get most of them to you quickly if you have prime, many if not most will cost 2x-5x what you can get them off of AliExpress or Ebay for.  I purchased off of Amazon for speed but would suggest an alternate, if you can afford to wait 2-4 weeks for your parts to arrive. -MM_
 
-### ***ESP-01S***
+_**NOTE: Please be careful as some components can have multiple names, please follow the pictures in the github for reference.**_
 
-ESP-01S ESP8266 Serial Wireless WiFi Transceiver Receiver Module 1MB SPI Flash DC3.0-3.6V
+---
+### ESP-01S
+**ESP-01S ESP8266 Serial Wireless WiFi Transceiver Receiver Module 1MB SPI Flash DC3.0-3.6V**
 
 Amazon US Search
 https://www.amazon.com/s?k=esp-01s&ref=nb_sb_noss_1
@@ -15,15 +18,13 @@ https://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20190401100652&Sea
 Sparkfun
 https://www.sparkfun.com/products/13678
 
-
 What Madmag Bought
 https://www.amazon.com/Makerfocus-ESP8266-Wireless-Transceiver-Compatible/dp/B01EA3UJJ4/ref=sr_1_3?keywords=esp-01s&qid=1554141809&s=gateway&sr=8-3
 
+---
+### MLX90614ESF GY-906
 
-
-***MLX90614ESF GY-906***
-
-GY-906 MLX90614ESF Non-contact Infrared Temperature Sensor Module IIC I2C Serial 
+**GY-906 MLX90614ESF Non-contact Infrared Temperature Sensor Module IIC I2C Serial**
 
 Amazon US Search
 https://www.amazon.com/s?k=Gy-906&ref=nb_sb_noss_2
@@ -31,15 +32,14 @@ https://www.amazon.com/s?k=Gy-906&ref=nb_sb_noss_2
 AliExpress Search
 https://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20190401101419&SearchText=GY-906
 
-
 What Madmag Bought
 https://www.amazon.com/gp/product/B071VF2RWM/ref=ppx_yo_dt_b_asin_title_o01_s00?ie=UTF8&psc=1
 
+---
+### DHT12
 
-
-***DHT12***
-
-DHT12 AM2320 Digital Temperature&Humidity Sensor Module Board Single Bus I2C
+**DHT12 Digital Temperature & Humidity Single Bus I2C**  
+_**NOTE: MANY AM2320 sensors (Black case)are included in DHT12 results.  This sensor is **NOT SUPPORTED!!!** Make sure you get the DHT12 (light blue case)._
 
 Amazon US Search
 https://www.amazon.com/s?k=DHT12&ref=nb_sb_noss_2
@@ -47,19 +47,14 @@ https://www.amazon.com/s?k=DHT12&ref=nb_sb_noss_2
 AliExpress Search
 https://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20190401101916&SearchText=DHT12
 
-Adafruit link
-https://www.adafruit.com/product/3721
-
-
 What Madmag Bought
-https://www.amazon.com/AM2320-Digital-Temperature-Humidity-Replace/dp/B07P9BL5XK/ref=sr_1_3?keywords=DHT12&qid=1554142643&s=gateway&sr=8-3
+https://www.ebay.com/itm/112552937850
 
+---
+###DS3231 RTC Real-Time Clock
 
-
-***DS3231 RTC Real-Time Clock***
-
-DS3231 RTC Real-Time Clock w/ AT24C32 I2C EEPROM Memory Module 
-
+**DS3231 RTC Real-Time Clock w/ AT24C32 I2C EEPROM Memory Module**  
+_**NOTE: It is important that you choose a Module with an AT24C32 EEPROM chip as it is used to store the Lifetime Counters._
 
 Amazon US Search
 https://www.amazon.com/s?k=DS3231&i=electronics&ref=nb_sb_noss_2
