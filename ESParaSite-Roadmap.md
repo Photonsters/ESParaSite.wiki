@@ -14,10 +14,11 @@ v0.2 - Bed Bugs - RELEASED
 - Create http interfaces for sensor groups (i.e. PrintChamber, Optics, Case, Ambient)
 - Add GET-only RESTful interface with JSON returns //Brought Forward from v0.3!!!!!
 
-v0.3 - Crabs
-- Store 3 time counters on RTC board's EEPROM chip (Total Lifetime, Screen Lifetime (Resettable) and LED Lifetime(Resettable))
+v0.3 - Crabs - RELEASED
+- Migrate to Platform.io
 
 
 v0.4 - Diphyllobothriasis 
+- Store 3 time counters on RTC board's EEPROM chip (Total Lifetime, Screen Lifetime (Resettable) and LED Lifetime(Resettable))
 - add PUT RESTful capabilities for RTC programming, Screen and LED Counter Reset
 - Add Resin Sensor
