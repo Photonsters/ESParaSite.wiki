@@ -16,5 +16,5 @@ http://embedded-lab.com/blog/making-simple-weather-web-server-using-esp8266-bme2
 **A Beginner's Guide to the ESP8266**  
 https://tttapa.github.io/ESP8266/Chap16%20-%20Data%20Logging.html
 
-ESP8266 data logging with real time graphs
+**ESP8266 data logging with real time graphs**  
 https://circuits4you.com/2019/01/11/esp8266-data-logging-with-real-time-graphs/
