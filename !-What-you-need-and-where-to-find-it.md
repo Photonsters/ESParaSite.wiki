@@ -1,10 +1,20 @@
 ## Components needed
 ### The Current Hardware Necessary to assemble an ESParaSite
 
-_While Amazon has a pretty decent selection of these parts in the US  and can get most of them to you quickly if you have prime, many if not most will cost 2x-5x what you can get them off of AliExpress or Ebay for.  I purchased off of Amazon for speed but would suggest an alternate, if you can afford to wait 2-4 weeks for your parts to arrive. -DMM_
+_While Amazon has a pretty decent selection of these parts in the US  and can get most of them to you quickly if you have Prime, many if not most will cost 2x-5x what you can get them off of AliExpress or Ebay for.  I purchased off of Amazon for speed but would suggest an alternate, if you can afford to wait 2-4 weeks for your parts to arrive. -DMM_
 
 _**NOTE: Please be careful as some components can have multiple names, please follow the pictures in the github for reference.**_
 
+***
+Shopping List:
+* 1 - ESP-01S ESP-01S ESP8266 Serial Wireless WiFi Transceiver Receiver Module 1MB SPI Flash
+* 1 - DHT12 Digital Temperature & Humidity Sensor 
+* 1 - MLX90614ESF Non-contact Infrared Temperature Sensor Module
+* 1 - DS3231 RTC Real-Time Clock w/ AT24C32 I2C EEPROM Memory Module
+* 1 - LR2032/LIR2032/LI2032/ML2032 Li-Ion Rechargeable Button Cell  Battery 
+* 1 - SI1145 Digital UV Index/IR/Visible Light Sensor
+* 1 - BME280 Temperature Humidity Barometric Pressure Sensor Module
+* 2m - 22/4 Stranded Shielded Cable
 ---
 ### ESP-01S
 **ESP-01S ESP8266 Serial Wireless WiFi Transceiver Receiver Module 1MB SPI Flash DC3.0-3.6V**
@@ -102,3 +112,12 @@ https://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20190407100947&Sea
 
 What DocMadmag Bought
 https://www.amazon.com/gp/product/B07KR24P6P/ref=ppx_yo_dt_b_asin_title_o01_s01?ie=UTF8&psc=1
+
+***
+### Cable  
+**22/4 Stranded Shielded Cable**
+* Most often called "Security Cable", "Control Cable" or "Headphone Cable"
+* Wire Gauge isn't important, but keep it between 22AWG and 28AWG for ease of use.
+* Shielded is highly recommended, but not required.
+
+
