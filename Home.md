@@ -11,7 +11,7 @@ ESParaSite consists of a small ESP8266 Microcontroller board and a collection of
 ### ***WARNING:***
 Do not use this code in life critical systems such as medical instruments, Nuclear/Fusion reactor controls or Interstellar Vessel guidance systems.
 
-This software relies on 64-bit epoch values for it's timestamp counters. Therefore it will cease to function properly on the date December 4th, 292,277,026,596 AD, at 20:10:55 UTC (give or take a day or so due to leap years and leap seconds, could be the 3rd or 5th).
+This software relies on 64-bit epoch values for its timestamp counters. Therefore it will cease to function properly on the date December 4th, 292,277,026,596 AD, at 20:10:55 UTC (give or take a day or so due to leap years and leap seconds, could be the 3rd or 5th).
 
 Since this value likely exceeds the death of the Sun, we are unsure how the code will react and it is entirely possible we could unprint your supports or rip a hole in space time.
 
