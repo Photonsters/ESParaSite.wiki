@@ -17,8 +17,19 @@ v0.2 - Bed Bugs - RELEASED
 v0.3 - Crabs - RELEASED
 - Migrate to Platform.io
 
-
 v0.4 - Diphyllobothriasis 
 - Store 3 time counters on RTC board's EEPROM chip (Total Lifetime, Screen Lifetime (Resettable) and LED Lifetime(Resettable))
+
+v0.5 - Echinococcosis
 - add PUT RESTful capabilities for RTC programming, Screen and LED Counter Reset
-- Add Resin Sensor
+
+v0.6 - Fascioliasis
+- Javascript GUI for monitoring
+
+v0.7 - Giardiasis
+- Historical data logging.
+
+FUTURE - 
+- Add control for Print Chamber Heater 
+- Add Resin Sensor (looking for a method to do this.)
+- Lithium battery or super cap to prevent EEPROM corruption due to power off during write. (High cost, High Effort, Low yield)
