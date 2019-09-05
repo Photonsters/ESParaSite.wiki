@@ -1,0 +1,65 @@
+# About our Implementation
+
+* The AT24C32 EEPROM is structured with 4096 x 8 bit words. Writing is performed on the page boundaries of 128 x 32 byte pages.
+* The EEPROM is rated for 1 Million Write Cycles and we will write the values every 60 Seconds (1 Minute) of real time. 
+* If we write this data 24/7/365 we would burn out the EEPROM in 694 days or just under 2 years.
+* In order to extend the life of the EEPROM chip, we will further divide the pages into 16 x 8 page 'segments'. The first 'segment' will be used to hold any non-resettable counters and will only be written at first boot (or if we add new counters in the future). 
+* This will allow us to log 8 separate 32-bit values twice each minute for over 13 years.
+* At each write, we will use the first 2 pages of each 'segment' for a 'write_timestamp'. Then, after writing the remining values, we will shift to the next segment,spreading the writes out evenly across the remaining 15 segments memory cells. 
+* At boot time, we will read the 'write_timestamp' value from all 'segments' and compare to find the MRU. Then, we will read in the remaining pages from the MRU segment.	
+* As a side effect, since the segments are only overwritten on the 9th cycle. If we encounter read errors, we will fall back to the segment immediately preceding the MRU. (not yet implemented as of v0.4)
+
+# Definitions in codebase
+
+In 'ESParaSite_Eeprom.cpp', we use the following definitions to give us flexibility to leverage other I2C EEPROM chips
+#define NUMBER_OF_EEPROM_SEGMENTS (16)
+#define PAGES_PER_SEGMENT (8)
+#define BYTES_PER_PAGE (4)
+#define FIRST_SEGMENT_OFFSET (32)
+#define MAX_EEPROM_FORMAT_VERSION (1)
+
+The I2C_EEPROM Library called in 'ESParaSite_Eeprom.cpp' uses the following value:
+#define MEMORY_SIZE 0x1000
+
+* Total bytes can be accessed AT24C32 = 0x1000 (maximum address = 0x0FFF)
+* Total bytes can be accessed AT24LC64 = 0x2000 (maximum address = 0x1FFF)
+
+We leverage the following value to set the I2C address in both 'ESParaSite_Eeprom.cpp' and 'ESParaSite_Sensors.cpp':
+#define RTC_EEPROM_ADDR (0x57)
+
+*** As a note, the "Default" for this chip is 0x50 but it is determined by the way the chip is wired, on my DS3231 it is 0x57.
+
+Additionally, there is one definition in 'ESParaSite_Core.cpp' that impact the EEPROM:
+
+#define EEPROM_WRITE_INTERVAL_SEC (30)
+
+* EEPROM_WRITE_INTERVAL_SEC determines how often we update the EEPROM that contains the various lifetime counters. The value of 30s gives us over 13 years of EEPROM life.
+* Reducing this value will burn out the EEPROM chip faster. Increasing it will increase the EEPROM life, but at the cost of a higher margin of error for the lifetime counters.
+* The margin of error for the DEFAULT 30s Interval is ~2.5hours/year.
+
+# Memory layout
+### Reserved Area
+Page
+Address     Contents
+ 0     first_on_timestamp MSB
+ 1     first_on_timestamp LSB
+ 2     empty
+ 3     empty
+ 4     empty 
+ 5     empty
+ 6     empty 
+ 7     eeprom_format_version
+
+### Remaining Area 
+Page
+Address     Contents
+ 8     last_write_timestamp MSB
+ 9     last_write_timestamp LSB
+10     empty (64-bit MSB)
+11     empty (64-bit LSB)
+12     screen_life_seconds
+13     led_life_seconds
+14     fep_life_seconds 
+15     empty
+... (repeats NUMBER_OF_EEPROM_SEGMENTS - 1)
+
