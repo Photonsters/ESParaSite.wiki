@@ -1,16 +1,16 @@
 # About our Implementation
 ## ROM Information
-* EEPROM is a type of flash memory.
 * The AT24C32 EEPROM is structured with 4096 x 8 bit words. 
 * Writing is performed on the page boundaries of 128 x 32 byte pages.
 * The EEPROM is rated for 1 Million Write Cycles
 ## Round Robin Wear Levelling
+* In current times, EEPROM is a type of flash memory (It is actually the reverse, but not important for this discussion) therefore each bit on an EEPROM Chip has a finite number of times you can perform a write to it, before it is no longer able to properly hold data.
 * We will write the lifetime counters every 30s of real time. 
 * If we write this data 24/7/365 we would burn out the EEPROM in 347 days or just under 1 year!
 * In order to extend the life of the EEPROM chip, we will further divide the pages into 16 x 8 page 'segments'. The first 'segment' will be 'RESERVED' -- used to hold any non-resettable counters and will only be written at first boot (or if we add new counters in the future). 
 * This will allow us to log 8 separate 32-bit values every 30s for over 14 years (Roughly half of Saturn's orbit)
 * At each write, we will use the first 2 pages of each 'segment' for a 'write_timestamp'. Then, after writing the remaining values, we will shift to the next segment, thus spreading the writes out evenly across the memory cells in the  remaining 15 segments . 
-* At boot time, we will read the 'last_write_timestamp' value from all 'segments' and compare to find the MRU. Then, we will read in the remaining pages from the MRU 'segment'.	
+* At boot time, we will read the 'write_timestamp' value from all 'segments' and compare to find the MRU. Then, we will read in the remaining pages from the MRU 'segment'.	
 * As a side effect, the segments are only overwritten on the (NUMBER_OF_EEPROM_SEGMENTS - 1) cycle. If we encounter read errors, we will fall back to the segment immediately preceding the MRU. (not yet implemented as of v0.4)
 
 # Definitions in codebase
@@ -63,8 +63,8 @@ Address &nbsp;&nbsp; Contents
 ### Remaining Segments  
 Page  
 Address &nbsp;&nbsp; Contents  
-&nbsp; 8 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; last_write_timestamp MSB  
-&nbsp; 9 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; last_write_timestamp LSB  
+&nbsp; 8 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; write_timestamp MSB  
+&nbsp; 9 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; write_timestamp LSB  
 10 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; empty (64-bit MSB)  
 11 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; empty (64-bit LSB)  
 12 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; screen_life_seconds  
