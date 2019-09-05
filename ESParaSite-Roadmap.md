@@ -30,6 +30,7 @@ v0.7 - Giardiasis
 - Historical data logging.
 
 FUTURE - 
+- EEPROM Fallback in case of corruption
 - Add control for Print Chamber Heater 
 - Add Resin Sensor (looking for a method to do this.)
 - Lithium battery or super cap to prevent EEPROM corruption due to power off during write. (High cost, High Effort, Low yield)
