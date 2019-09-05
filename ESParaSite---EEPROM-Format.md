@@ -38,28 +38,28 @@ Additionally, there is one definition in 'ESParaSite_Core.cpp' that impact the E
 * The margin of error for the DEFAULT 30s Interval is ~2.5hours/year.
 
 # Memory layout
-### Reserved Area
-Page
-Address     Contents
- 0     first_on_timestamp MSB
- 1     first_on_timestamp LSB
- 2     empty
- 3     empty
- 4     empty 
- 5     empty
- 6     empty 
- 7     eeprom_format_version
+### Reserved Area  
+Page  
+Address     Contents  
+ 0     first_on_timestamp MSB  
+ 1     first_on_timestamp LSB  
+ 2     empty  
+ 3     empty  
+ 4     empty  
+ 5     empty  
+ 6     empty  
+ 7     eeprom_format_version  
 
-### Remaining Area 
-Page
-Address     Contents
- 8     last_write_timestamp MSB
- 9     last_write_timestamp LSB
-10     empty (64-bit MSB)
-11     empty (64-bit LSB)
-12     screen_life_seconds
-13     led_life_seconds
-14     fep_life_seconds 
-15     empty
+### Remaining Area  
+Page  
+Address     Contents  
+ 8     last_write_timestamp MSB  
+ 9     last_write_timestamp LSB  
+10     empty (64-bit MSB)  
+11     empty (64-bit LSB)  
+12     screen_life_seconds  
+13     led_life_seconds  
+14     fep_life_seconds  
+15     empty  
 ... (repeats NUMBER_OF_EEPROM_SEGMENTS - 1)
 
