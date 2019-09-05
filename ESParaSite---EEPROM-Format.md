@@ -11,28 +11,34 @@
 
 # Definitions in codebase
 
-In 'ESParaSite_Eeprom.cpp', we use the following definitions to give us flexibility to leverage other I2C EEPROM chips
-#define NUMBER_OF_EEPROM_SEGMENTS (16)
-#define PAGES_PER_SEGMENT (8)
-#define BYTES_PER_PAGE (4)
-#define FIRST_SEGMENT_OFFSET (32)
-#define MAX_EEPROM_FORMAT_VERSION (1)
-
-The I2C_EEPROM Library called in 'ESParaSite_Eeprom.cpp' uses the following value:
-#define MEMORY_SIZE 0x1000
+In 'ESParaSite_Eeprom.cpp', we use the following definitions to give us flexibility to leverage other I2C EEPROM chips:
+<br>  
+#define NUMBER_OF_EEPROM_SEGMENTS (16)  
+#define PAGES_PER_SEGMENT (8)  
+#define BYTES_PER_PAGE (4)  
+#define FIRST_SEGMENT_OFFSET (32)  
+#define MAX_EEPROM_FORMAT_VERSION (1)  
+<br>
+<br>
+The I2C_EEPROM Library called in 'ESParaSite_Eeprom.cpp' uses the following value:  
+<br> 
+#define MEMORY_SIZE 0x1000  
 
 * Total bytes can be accessed AT24C32 = 0x1000 (maximum address = 0x0FFF)
 * Total bytes can be accessed AT24LC64 = 0x2000 (maximum address = 0x1FFF)
+<br>
 
-We leverage the following value to set the I2C address in both 'ESParaSite_Eeprom.cpp' and 'ESParaSite_Sensors.cpp':
-#define RTC_EEPROM_ADDR (0x57)
-
-*** As a note, the "Default" for this chip is 0x50 but it is determined by the way the chip is wired, on my DS3231 it is 0x57.
-
-Additionally, there is one definition in 'ESParaSite_Core.cpp' that impact the EEPROM:
-
+We leverage the following value to set the I2C address in both 'ESParaSite_Eeprom.cpp' and 'ESParaSite_Sensors.cpp':  
+<br>
+#define RTC_EEPROM_ADDR (0x57)  
+<br>
+*** As a note, the "Default" for this chip is 0x50 but it is determined by the way the chip is wired, on my DS3231 it is 0x57.  
+<br>
+<br>
+Additionally, there is one definition in 'ESParaSite_Core.cpp' that impact the EEPROM:  
+<br>
 #define EEPROM_WRITE_INTERVAL_SEC (30)
-
+<br>
 * EEPROM_WRITE_INTERVAL_SEC determines how often we update the EEPROM that contains the various lifetime counters. The value of 30s gives us over 13 years of EEPROM life.
 * Reducing this value will burn out the EEPROM chip faster. Increasing it will increase the EEPROM life, but at the cost of a higher margin of error for the lifetime counters.
 * The margin of error for the DEFAULT 30s Interval is ~2.5hours/year.
