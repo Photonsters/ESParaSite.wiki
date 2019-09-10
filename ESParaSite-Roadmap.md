@@ -17,7 +17,7 @@ v0.2 - Bed Bugs - RELEASED
 v0.3 - Crabs - RELEASED
 - Migrate to Platform.io
 
-v0.4 - Diphyllobothriasis 
+v0.4 - Diphyllobothriasis - MVP!  RELEASED!
 - Store 3 time counters on RTC board's EEPROM chip (Total Lifetime, Screen Lifetime (Resettable) and LED Lifetime(Resettable))
 
 v0.5 - Echinococcosis
