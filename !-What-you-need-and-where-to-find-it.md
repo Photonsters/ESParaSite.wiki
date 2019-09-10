@@ -7,14 +7,22 @@ _**NOTE: Please be careful as some components can have multiple names, please fo
 
 ***
 Shopping List:
-* 1 - ESP-01S ESP-01S ESP8266 Serial Wireless WiFi Transceiver Receiver Module 1MB SPI Flash
+* 1 - ESP-01S ESP-01S ESP8266 Serial Wireless WiFi Transceiver Receiver Module 1MB SPI Flash (Black Board)
 * 1 - DHT12 Digital Temperature & Humidity Sensor 
 * 1 - MLX90614ESF Non-contact Infrared Temperature Sensor Module
 * 1 - DS3231 RTC Real-Time Clock w/ AT24C32 I2C EEPROM Memory Module
 * 1 - LR2032/LIR2032/LI2032/ML2032 Li-Ion Rechargeable Button Cell  Battery 
 * 1 - SI1145 Digital UV Index/IR/Visible Light Sensor
 * 1 - BME280 Temperature Humidity Barometric Pressure Sensor Module
+* 2 - 10kOhm Resistors
 * 2m - 22/4 Stranded Shielded Cable
+* heat shrink tubing
+
+Alternative ESP8266 Boards
+* ESP-01S ESP8266 Serial Wireless WiFi Transceiver Receiver Module 512kB SPI Flash (Blue Board) [will have reduced functionality due to limited flash]
+* ESP12E/F ESP8266 ESP-12E ESP12E WiFi Wireless Transceiver Wireless WiFi Module Development Board LWIP AP+STA for Arduino
+* NodeMCU/Mini NodeMcu Lua 4M Bytes WLAN WIFI Internet Development Board Base on ESP8266 ESP-12F
+
 ---
 ### ESP-01S
 **ESP-01S ESP8266 Serial Wireless WiFi Transceiver Receiver Module 1MB SPI Flash DC3.0-3.6V**
