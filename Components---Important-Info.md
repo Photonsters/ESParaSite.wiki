@@ -5,14 +5,16 @@ The SI1145 has a fixed I2C address (0x60), you can only connect one sensor per m
 ---
 ## I2C RTC DS1307 AT24C32 Real Time Clock Module
 
-!!! DO NOT USE A CR2032 (Non-Rechargable) battery, use a LIR2032 RECHARGABLE battery.  Using a non-rechargable battery requires cutting the charging circuit trace.
+!!! DO NOT USE A CR2032 (Non-Rechargeable) battery, use a LIR2032 RECHARGEABLE battery.  Using a non-rechargeable battery requires cutting the charging circuit trace.
+
+_(DocMadmag Note: I pulled the below notes out of a forum post and have noted if my experiences differ)_
 
 This module has 4 particularities:
 
 * It does not have a 3V CR2032 Lithium battery, but a rechargeable lithium battery LIR2032 , as well as its charging circuit
-* The address of the EEPROM memory is not modifiable because there are no coding jumpers Pins A0, A1, A2 are connected to 0v. The binary address is therefore fixed at 1010000X (ie $ A0 in hexadecimal), where X is the R / W bit.
+* The address of the EEPROM memory is not modifiable because there are no coding jumpers Pins A0, A1, A2 are connected to 0v. The binary address is therefore fixed at 1010000X (ie $ A0 in hexadecimal), where X is the R / W bit. _(DocMadmag Note: The address of mine is 0x57.)_
 * The location of the resistance R7 ( quartz polarization in pin 2 ) is empty, it is normal and the module works perfectly like this
-* The slot for U1 is empty, it can accommodate a temperature sensor ( not supplied ) “One-Wire” as a DALLAS DS1820 , or DS18B20 , etc …
+* The slot for U1 is empty, it can accommodate a temperature sensor ( not supplied ) “One-Wire” as a DALLAS DS1820 , or DS18B20 , etc … _(DocMadmag Note: The Module I purchased included the ability to measure temperature sensor.)_
 
 ### Trick:
 You can skip the rechargeable battery if it does not suit you, and replace it with a CR2032 battery, then proceed as follows:
