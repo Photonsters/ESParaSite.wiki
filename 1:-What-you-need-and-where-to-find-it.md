@@ -1,5 +1,5 @@
 ## Components needed
-### The Current Hardware Necessary to assemble an ESParaSite
+### The Current Hardware Necessary to assemble an ESParaSite (v0.4)
 
 _While Amazon has a pretty decent selection of these parts in the US  and can get most of them to you quickly if you have Prime, many if not most will cost 2x-5x what you can get them off of AliExpress or Ebay for.  I purchased off of Amazon for speed but would suggest an alternate, if you can afford to wait 2-4 weeks for your parts to arrive. -DMM_
 
@@ -18,7 +18,8 @@ Shopping List:
 * 2m - 22/4 Stranded Shielded Cable
 * heat shrink tubing
 
-Alternative ESP8266 Boards
+Alternative ESP8266 Boards - 
+_In future ESParaSite versions, some features may be restricted based on the Flash available onboard the Module_
 * ESP-01S ESP8266 Serial Wireless WiFi Transceiver Receiver Module 512kB SPI Flash (Blue Board) [will have reduced functionality due to limited flash]
 * ESP12E/F ESP8266 ESP-12E ESP12E WiFi Wireless Transceiver Wireless WiFi Module Development Board LWIP AP+STA for Arduino
 * you can use this board to adapt a surface mount ESP12E/F to an ESP01-S socket <https://www.tindie.com/products/gumslone/esp-07-or-esp-12-to-a-super-esp-01-converter-board/>
