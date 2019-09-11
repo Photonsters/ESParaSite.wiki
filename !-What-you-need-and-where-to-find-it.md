@@ -21,6 +21,7 @@ Shopping List:
 Alternative ESP8266 Boards
 * ESP-01S ESP8266 Serial Wireless WiFi Transceiver Receiver Module 512kB SPI Flash (Blue Board) [will have reduced functionality due to limited flash]
 * ESP12E/F ESP8266 ESP-12E ESP12E WiFi Wireless Transceiver Wireless WiFi Module Development Board LWIP AP+STA for Arduino
+* you can use this board to adapt an ESP12 to an ESP01-S socket <https://www.tindie.com/products/gumslone/esp-07-or-esp-12-to-a-super-esp-01-converter-board/>
 * NodeMCU/Mini NodeMcu Lua 4M Bytes WLAN WIFI Internet Development Board Base on ESP8266 ESP-12F
 
 ---
