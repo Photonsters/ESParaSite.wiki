@@ -18,20 +18,20 @@ What if we leverage an AJAX script to unpack a package client side and then feed
 
 # Brainstorming
 
-The package will have a very straightforward format, since SPIFFS doesn't support deep directory structures.
+The package will have a very straightforward format, since SPIFFS doesn't support deep directory structures. THe files will be gzipped prior to upload.
 
 `/`<br>
-`/index.html`<br>
+`/index.html.gz`<br>
 `/html`<br>
-`/html/foo.html`<br>
-`/html/bar.html`<br>
+`/html/foo.html.gz`<br>
+`/html/bar.html.gz`<br>
 `/scripts`<br>
-`/scripts/foo2.js`<br>
-`/scripts/foo3.js`<br>
+`/scripts/foo2.js.gz`<br>
+`/scripts/foo3.js.gz`<br>
 `/img`<br>
 `/img/bar2.jpg`<br>
 
-When uploaded root will become root of the SPIFFS filesystem which will look like this
+When uploaded root will become root of the SPIFFS filesystem which will look like this.  logs and config cannot be gzipped on the ESP8266.
 
 `/`<br>
 `/config.json`<br>
@@ -41,11 +41,11 @@ When uploaded root will become root of the SPIFFS filesystem which will look lik
 `/logs/20191004-01.log`<br>
 `/index.html`<br>
 `/html/`<br>
-`/html/foo.html`<br>
-`/html/bar.html`<br>
+`/html/foo.html.gz`<br>
+`/html/bar.html.gz`<br>
 `/scripts`<br>
-`/scripts/foo2.js`<br>
-`/scripts/foo3.js`<br>
+`/scripts/foo2.js.gz`<br>
+`/scripts/foo3.js.gz`<br>
 `/img/`<br>
 `/img/bar2.jpg`<br>
 
