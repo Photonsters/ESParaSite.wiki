@@ -3,7 +3,7 @@ While the ESP8266 is an amazing device, it is still limited in storage and memor
 
 This presents a couple of issues:
 * The tool is not very user friendly.
-* The upload is a binary image, which will erase the sPIFFS area including the config.json and our data log files.
+* The upload is a binary image, which will erase the SPIFFS area including the config.json and our data log files.
     * We can work around this by uploading single files OTA, but that gets clunky as the number of files in the website increases (also very error prone)
     * We could also work around this by downloading the config.json and logs, having the end user add those files to the SPIFFS Image and then uploading the whole image (Super Clunky)
 
@@ -39,7 +39,7 @@ When uploaded root will become root of the SPIFFS filesystem which will look lik
 `/logs/20191004-00.log`<br>
 `/logs/20191003-00.log`<br>
 `/logs/20191004-01.log`<br>
-`/index.html`<br>
+`/index.html.gz`<br>
 `/html/`<br>
 `/html/foo.html.gz`<br>
 `/html/bar.html.gz`<br>
