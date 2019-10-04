@@ -20,33 +20,33 @@ What if we leverage an AJAX script to unpack a package client side and then feed
 
 The package will have a very straightforward format, since SPIFFS doesn't support deep directory structures.
 
-`/`
-`/index.html`
-`/html`
-`/html/foo.html`
-`/html/bar.html`
-`/scripts`
-`/scripts/foo2.js`
-`/scripts/foo3.js`
-`/img`
-`/img/bar2.jpg`
+`/`<br>
+`/index.html`<br>
+`/html`<br>
+`/html/foo.html`<br>
+`/html/bar.html`<br>
+`/scripts`<br>
+`/scripts/foo2.js`<br>
+`/scripts/foo3.js`<br>
+`/img`<br>
+`/img/bar2.jpg`<br>
 
 When uploaded root will become root of the SPIFFS filesystem which will look like this
 
-`/`
-`/config.json`
-`/logs/`
-`/logs/20191004-00.log`
-`/logs/20191003-00.log`
-`/logs/20191004-01.log`
-`/index.html`
-`/html/`
-`/html/foo.html`
-`/html/bar.html`
-`/scripts`
-`/scripts/foo2.js`
-`/scripts/foo3.js`
-`/img/`
-`/img/bar2.jpg`
+`/`<br>
+`/config.json`<br>
+`/logs/`<br>
+`/logs/20191004-00.log`<br>
+`/logs/20191003-00.log`<br>
+`/logs/20191004-01.log`<br>
+`/index.html`<br>
+`/html/`<br>
+`/html/foo.html`<br>
+`/html/bar.html`<br>
+`/scripts`<br>
+`/scripts/foo2.js`<br>
+`/scripts/foo3.js`<br>
+`/img/`<br>
+`/img/bar2.jpg`<br>
 
   
