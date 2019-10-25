@@ -37,6 +37,6 @@ The sensors will be located as follows:
 * you will notice a grey wire that runs along the diagram. If your cable is shielded and has a bare "Drain" wire you will want this wire to be connected all the way through the length. It will not connect to any sensors but only connecting to the metal chassis at the very end.  In this way it acts as a sort of "antenna" directing interference to the ground. If you do not have a drain wire in your cable, this step is unnecessary.
 * It is strongly suggested that you use headers to allow easy disconnection of the ESP8266 for programming. The ESP12 and NodeMCU boards have onboard USB and can be programmed in-circuit as long as the port is accessible. 
 
-Following the below diagram for wiring, you will need to cut the cable to the appropriate length to locate sensors appropriately.
+Following the below diagram for wiring, you will need to cut the cable to the appropriate length to locate sensors appropriately. Click the image to see a bigger view
 
-![ESParaSite Wiring Diagram](https://github.com/Photonsters/ESParaSite_TemperatureLogger/blob/revert-18-v0.6-Fascioliasis/Images/ESP%20para-site_bb.png?raw=true)
+[![ESParaSite Wiring Diagram](https://github.com/Photonsters/ESParaSite_TemperatureLogger/blob/revert-18-v0.6-Fascioliasis/Images/ESP%20para-site_bb.png?raw=true)](https://github.com/Photonsters/ESParaSite_TemperatureLogger/blob/revert-18-v0.6-Fascioliasis/Images/ESP%20para-site_bb.png?raw=true)
