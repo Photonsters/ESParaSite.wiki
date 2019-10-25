@@ -39,4 +39,4 @@ The sensors will be located as follows:
 
 Following the below diagram for wiring, you will need to cut the cable to the appropriate length to locate sensors appropriately.
 
-![](https://github.com/Photonsters/ESParaSite_TemperatureLogger/blob/master/Images/ESP%20para-site_bb.png)
+![ESParaSite Wiring Diagram](https://github.com/Photonsters/ESParaSite_TemperatureLogger/blob/revert-18-v0.6-Fascioliasis/Images/ESP%20para-site_bb.png?raw=true)
