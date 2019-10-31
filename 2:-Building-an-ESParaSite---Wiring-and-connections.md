@@ -41,4 +41,4 @@ Following the below diagram for wiring, you will need to cut the cable to the ap
 
 ----
 
-[![ESParaSite Wiring Diagram](https://github.com/Photonsters/ESParaSite_TemperatureLogger/blob/revert-18-v0.6-Fascioliasis/Images/ESP%20para-site_bb.png?raw=true)](https://github.com/Photonsters/ESParaSite_TemperatureLogger/blob/revert-18-v0.6-Fascioliasis/Images/ESP%20para-site_bb.png?raw=true)
+[![ESParaSite Wiring Diagram](https://github.com/Photonsters/ESParaSite_TemperatureLogger/blob/master/Images/ESP%20para-site_bb.png?raw=true)](https://github.com/Photonsters/ESParaSite_TemperatureLogger/blob/master/Images/ESP%20para-site_bb.png?raw=true)
