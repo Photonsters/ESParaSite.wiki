@@ -41,4 +41,4 @@ Following the below diagram for wiring, you will need to cut the cable to the ap
 
 ----
 
-[![ESParaSite Wiring Diagram](Docs/Images/ESP para-site_bb.png)](Docs/Images/ESP para-site_bb.png)
+[![ESParaSite Wiring Diagram](https://raw.githubusercontent.com/Photonsters/ESParaSite_TemperatureLogger/master/Docs/Images/ESP%20para-site_bb.png)](https://raw.githubusercontent.com/Photonsters/ESParaSite_TemperatureLogger/master/Docs/Images/ESP%20para-site_bb.png)
