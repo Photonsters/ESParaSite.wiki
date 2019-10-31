@@ -32,12 +32,14 @@ The I2C_EEPROM Library called in 'ESParaSite_Eeprom.cpp' uses the following valu
 * Total bytes can be accessed AT24LC64 = 0x2000 (maximum address = 0x1FFF)
 <br>
 
-NOTE:  In v0.6 and forward we will scan all known AT24CXX Series Addresses at startup and use the first valid address we find. Therefore, the below information is deprecated.
-_We leverage the following value to set the I2C address in both 'ESParaSite_Eeprom.cpp' and 'ESParaSite_Sensors.cpp':  _
-_<br>_
-_#define RTC_EEPROM_ADDR (0x57)  _
-_<br>_
-_*** As a note, the "Default" for this chip is 0x50 but it is determined by the way the chip is wired, on my DS3231 it is 0x57.  _
+NOTE:  In v0.6 and forward we will scan all known AT24CXX Series Addresses at startup and use the first valid address we find. Therefore, the below italicized is deprecated.  
+<br>
+_We leverage the following value to set the I2C address in both 'ESParaSite_Eeprom.cpp' and 'ESParaSite_Sensors.cpp':_  
+<br>
+_#define RTC_EEPROM_ADDR (0x57)_  
+<br>
+_*** As a note, the "Default" for this chip is 0x50 but it is determined by the way the chip is wired, on my DS3231 it is 0x57._
+_(End Deprecation)_  
 <br>
 <br>
 Additionally, there is one definition in 'ESParaSite_Core.cpp' that impact the EEPROM:  
