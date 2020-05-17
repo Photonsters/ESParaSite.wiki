@@ -7,7 +7,7 @@ _**NOTE: Please be careful as some components can have multiple names, please fo
 
 ***
 Shopping List:
-* 1 - ESP-01S ESP-01S ESP8266 Serial Wireless WiFi Transceiver Receiver Module 1MB SPI Flash (Black Board)
+* 1 - NodeMCU/Mini NodeMcu Lua 4M Bytes WLAN WIFI Internet Development Board Base on ESP8266 ESP-12F
 * 1 - DHT12 Digital Temperature & Humidity Sensor 
 * 1 - MLX90614ESF Non-contact Infrared Temperature Sensor Module
 * 1 - DS3231 RTC Real-Time Clock w/ AT24C32 I2C EEPROM Memory Module
@@ -21,9 +21,11 @@ Shopping List:
 Alternative ESP8266 Boards - 
 _In future ESParaSite versions, some features may be restricted based on the Flash available onboard the Module_
 * ESP-01S ESP8266 Serial Wireless WiFi Transceiver Receiver Module 512kB SPI Flash (Blue Board) [will have reduced functionality due to limited flash]
+* ESP-01S ESP8266 Serial Wireless WiFi Transceiver Receiver Module 1MB SPI Flash (Black Board) [will have reduced functionality due to limited flash]
 * ESP12E/F ESP8266 ESP-12E ESP12E WiFi Wireless Transceiver Wireless WiFi Module Development Board LWIP AP+STA for Arduino
 * you can use this board to adapt a surface mount ESP12E/F to an ESP01-S socket <https://www.tindie.com/products/gumslone/esp-07-or-esp-12-to-a-super-esp-01-converter-board/>
 * NodeMCU/Mini NodeMcu Lua 4M Bytes WLAN WIFI Internet Development Board Base on ESP8266 ESP-12F
+* WeMos D1 Mini NodeMCU Lua ESP-12 WeMos D1 Mini WIFI 4M Bytes Development Board Module ESP8266
 
 ---
 ### ESP-01S
