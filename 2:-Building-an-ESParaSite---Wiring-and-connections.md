@@ -1,4 +1,10 @@
 _Note: This will eventually have pictures_
+# Minimum Viable BOM
+
+An ESParaSite MUST consist of the follow 3 elements in order to provide basic functionality.
+* ESP8266 board
+* DS3231 RTC module with EEPROM
+* SI1145 Light sensor
 
 # Getting Started
 
