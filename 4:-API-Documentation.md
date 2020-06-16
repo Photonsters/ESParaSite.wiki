@@ -33,6 +33,6 @@ readChamber returns a JSON string representing the Print Chamber Sensor Data as 
 
 `{"class":"chamber","timestmp":1592337706,"cmbTempC":23.7,"cmbHumidity":44.6,"cmbDewpoint":10.94942}`
 
-timestmp - the 'timestmp' value is a Unix epoch64 value for the UTC time of the request. <br>
-cmbTempC - the current chamber temperature in Celsius. <br>
-cmbHumidity - The relative Humidity as a percentage. (this sensor value is highly inaccurate and should not be used.) <br>
+**timestmp** - the 'timestmp' value is a Unix epoch64 value for the UTC time of the request. <br>
+**cmbTempC** - the current chamber temperature in Celsius. <br>
+**cmbHumidity** - The relative Humidity as a percentage. (this sensor value is highly inaccurate and should not be used.) <br>
