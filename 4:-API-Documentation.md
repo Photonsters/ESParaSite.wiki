@@ -12,7 +12,7 @@ The following arguments are supported:<br>
 
 readAmbient returns a JSON string representing the Ambient Sensor Data as below:<br>
 
-`{"class": "ambient","timestmp": 1592332793,"ambTempC": 24.33,"ambHumidity": 54.38,"ambPressure": 1008.47,"ambAltitude": 37.79045}`
+`{"class":"ambient","timestmp":1592332793,"ambTempC":24.33,"ambHumidity":54.38,"ambPressure":1008.47,"ambAltitude":37.79045}`
 
 **timestmp** - the 'timestmp' value is a Unix epoch64 value for the UTC time of the request. <br>
 **ambTempC** - the current ambient temperature in Celsius. <br>
