@@ -106,7 +106,7 @@ Due to the way the HTTP Library and JSON libraries handle chunking data, it is n
 **st** - The current Screen temperature in Celsius. <br>
 **lo** - The current on/off status of the LED Array. <br>
 
-*** readI2C
+### readI2C
 
 readI2C returns a JSON representing data about the I2C Bus and Sensors attached as below.
 ```json
@@ -119,20 +119,26 @@ readI2C returns a JSON representing data about the I2C Bus and Sensors attached 
 **mlxExist** - a flag set at boot that indicates if a MLX90164 Temperature Sensor (Optics Sensor) is attached. <br>
 **siExist** - a flag set at boot that indicates if an SI1145 UV Sensor is attached. <br>
 
-*** readNetwork
+### readNetwork
+```json
+{"ssid":"wifinetwork","rssi":"-59","ipaddr":"192.168.0.106","mdnsS":"1","mdnsN":"esparasite"}
+```
+### readOptics
+```json
+{"class":"optics","timestamp":1592365541,"uvIndex":0.02,"visible":261,"infrared":255,"ledTempC":24.43,"scrnTempC":23.79}
+```
+### readStatus
+```json
+{"lwts":"1592365552","prls":"24342427","scrls":"47730","vatls":"47730","ledls":"47730","castc":"24.75"}
+```
+### readFSInfo
 
-*** readOptics
+### readFSList
 
-*** readStatus
+### resetFEPLife
 
-*** readFSInfo
+### resetScreenLife
 
-*** readFSList
+### resetScreenLife
 
-*** resetFEPLife
-
-*** resetScreenLife
-
-*** resetScreenLife
-
-*** setRtcClock
+### setRtcClock
