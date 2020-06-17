@@ -75,9 +75,9 @@ readEnclosure returns a JSON string representing the Data about the printer but 
 **timestmp** - The 'timestmp' value is a Unix epoch64 value for the UTC time of the request. <br>
 **caseTempC** - The current temperature inside the printer case - Provided by the temperature sensor on the RTC Module.<br>
 **lifetimesec** - The number of seconds since the first boot of ESParaSite. Calculated from the 'frstonts' value in 'readEeprom'.<br>
-**ledLifeSec**  - The lifetime counter for the LED Array (time in seconds the LED has been printing) _**This is the RAM value, not the EEPROM value and can be up to 30 seconds ahead of the EEPROM Value**_<br>
-**scrnLifeSec** - The lifetime counter for the LCD Screen (time in seconds the Screen has been printed with) _**This is the RAM value, not the EEPROM value and can be up to 30 seconds ahead of the EEPROM Value**_<br>
-**vatLifeSec** - The lifetime counter for the FEP film in the vat (time in seconds the FEP has been printed with) _**This is the RAM value, not the EEPROM value and can be up to 30 seconds ahead of the EEPROM Value**_<br>
+**ledLifeSec**  - The lifetime counter for the LED Array (time in seconds the LED has been printing) _This is the RAM value, not the EEPROM value and can be up to 30 seconds ahead of the EEPROM Value_<br>
+**scrnLifeSec** - The lifetime counter for the LCD Screen (time in seconds the Screen has been printed with) _This is the RAM value, not the EEPROM value and can be up to 30 seconds ahead of the EEPROM Value_<br>
+**vatLifeSec** - The lifetime counter for the FEP film in the vat (time in seconds the FEP has been printed with) _This is the RAM value, not the EEPROM value and can be up to 30 seconds ahead of the EEPROM Value_<br>
 
 ### readHistory
 
@@ -105,3 +105,34 @@ Due to the way the HTTP Library and JSON libraries handle chunking data, it is n
 **lt** - The current LED temperature in Celsius. <br>
 **st** - The current Screen temperature in Celsius. <br>
 **lo** - The current on/off status of the LED Array. <br>
+
+*** readI2C
+
+readI2C returns a JSON representing data about the I2C Bus and Sensors attached as below.
+```json
+{"class":"i2c","sdaPin":"4","sclPin":"5","dhtExist":"1","bmeExist":"1","mlxExist":"1","siExist":"1"}
+```
+**sdaPin** - The ESP8266 GPIO pin assigned to SDA (Serial Data) <br>
+**sclPin** - THe ESP8266 GPIO pin assigned to SCL (Serial Clock) <br>
+**dhtExist** - a flag set at boot that indicates if a DHT12 Temperature Sensor (Chamber Sensor) is attached. <br>
+**bmeExist** - a flag set at boot that indicates if a BME280 Temperature Sensor (Ambient Sensor) is attached. <br>
+**mlxExist** - a flag set at boot that indicates if a MLX90164 Temperature Sensor (Optics Sensor) is attached. <br>
+**siExist** - a flag set at boot that indicates if an SI1145 UV Sensor is attached. <br>
+
+*** readNetwork
+
+*** readOptics
+
+*** readStatus
+
+*** readFSInfo
+
+*** readFSList
+
+*** resetFEPLife
+
+*** resetScreenLife
+
+*** resetScreenLife
+
+*** setRtcClock
