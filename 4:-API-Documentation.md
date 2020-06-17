@@ -31,6 +31,24 @@ readChamber returns a JSON string representing the Print Chamber Sensor Data as 
 **cmbHumidity** - The relative Humidity as a percentage. (this sensor value is highly inaccurate and probably should not be used.) <br>
 **cmbDewpoint** - The Print Chamber Dewpoint calculated from the Chamber Temperature and Chamber Humidity. 
 
+### readCurrent
+
+readCurrent is a point-in-time data feed provided for graphing and capturing data coming from the ESParaSite. 
+
+the format is below:
+
+```json
+{"ts":1592323427,"at":24.39,"ah":53.74,"ct":23.5,"ch":44.4,"lt":24.21,"st":23.51,"lo":false}
+```
+**ts** - A Unix epoch64 value for the UTC time of the request. <br>
+**at** - The current ambient temperature in Celsius. <br>
+**ah** - The relative ambient Humidity as a percentage. <br>
+**ct** - The current chamber temperature in Celsius. <br>
+**ch** - The relative chamber Humidity as a percentage. <br>
+**lt** - The current LED temperature in Celsius. <br>
+**st** - The current Screen temperature in Celsius. <br>
+**lo** - The current on/off status of the LED Array. <br>
+
 ### readEeprom
 
 readEeprom returns a JSON string representing the Data stored on the EEPROM chip on the RTC board as below:
