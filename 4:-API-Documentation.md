@@ -31,7 +31,7 @@ readChamber returns a JSON string representing the Print Chamber Sensor Data as 
 **cmbHumidity** - The relative Humidity as a percentage. (this sensor value is highly inaccurate and probably should not be used.) <br>
 **cmbDewpoint** - The Print Chamber Dewpoint calculated from the Chamber Temperature and Chamber Humidity. 
 
-###readEeprom
+### readEeprom
 
 readEeprom returns a JSON string representing the Data stored on the EEPROM chip on the RTC board as below:
 
@@ -43,4 +43,4 @@ readEeprom returns a JSON string representing the Data stored on the EEPROM chip
 **elesls**  - The lifetime counter for the LED Array (time in seconds the LED has been printing) <br>
 **escrls** - The lifetime counter for the LCD Screen (time in seconds the Screen has been printed with) <br>
 **escrls** - The lifetime counter for the FEP film in the vat (time in seconds the FEP has been printed with) <br>
-**lsegaddr** - The last EEPROM segment written (See Eeprom Layout)
+**lsegaddr** - The last EEPROM segment written (See [ESParaSite--EEPROM-Format](https://github.com/Photonsters/ESParaSite/wiki/ESParaSite--EEPROM-Format))
