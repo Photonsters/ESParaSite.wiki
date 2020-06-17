@@ -132,6 +132,10 @@ readI2C returns a JSON representing data about the I2C Bus and Sensors attached 
 {"lwts":"1592365552","prls":"24342427","scrls":"47730","vatls":"47730","ledls":"47730","castc":"24.75"}
 ```
 ### readFSInfo
+
+readFSInfo is the a data feed provided to list the file system on the ESParaSite.
+
+the format is below:
 ```json
 [{"fName":"foo.txt","fSize":5120},{"fName":"home.html","fSize":493},{"fName":"home.js","fSize":6533}]
 ```
