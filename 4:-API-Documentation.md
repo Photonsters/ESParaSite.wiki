@@ -10,7 +10,7 @@ The following arguments are supported:<br>
 
 ### readAmbient
 
-readAmbient returns a JSON string representing the Ambient Sensor Data as below:<br>
+_readAmbient_ returns a JSON string representing the Ambient Sensor Data as below:<br>
 ```json
 {"class":"ambient","timestmp":1592332793,"ambTempC":24.33,"ambHumidity":54.38,"ambPressure":1008.47,"ambAltitude":37.79045}
 ```
@@ -22,7 +22,7 @@ readAmbient returns a JSON string representing the Ambient Sensor Data as below:
 
 ### readChamber
 
-readChamber returns a JSON string representing the Print Chamber Sensor Data as below:
+_readChamber_ returns a JSON string representing the Print Chamber Sensor Data as below:
 ```json
 {"class":"chamber","timestmp":1592337706,"cmbTempC":23.7,"cmbHumidity":44.6,"cmbDewpoint":10.94942}
 ```
@@ -33,7 +33,7 @@ readChamber returns a JSON string representing the Print Chamber Sensor Data as 
 
 ### readCurrent
 
-readCurrent is a point-in-time data feed provided for graphing and capturing data coming from the ESParaSite. 
+_readCurrent_ is a point-in-time data feed provided for graphing and capturing data coming from the ESParaSite. 
 
 the format is below:
 
@@ -51,7 +51,7 @@ the format is below:
 
 ### readEeprom
 
-readEeprom returns a JSON string representing the Data stored on the EEPROM chip on the RTC board as below:
+_readEeprom_ returns a JSON string representing the Data stored on the EEPROM chip on the RTC board as below:
 
 ```json
 {"class":"eeprom","timestmp":1592354000,"lstwrts":"1592353975","frstonts":"1568023150","eledls":"47730","escrls":"47730","evatls":"47730","lsegaddr":"96"}
@@ -66,7 +66,7 @@ readEeprom returns a JSON string representing the Data stored on the EEPROM chip
 
 ### readEnclosure
 
-readEnclosure returns a JSON string representing the Data about the printer but not stored in EEPROM as below:
+_readEnclosure_ returns a JSON string representing the Data about the printer but not stored in EEPROM as below:
 
 ```json
 {"class":"enclosure","timestmp":1592354948,"caseTempC":24.25,"lifetimeSec":24331798,"scrnLifeSec":47730,"ledLifeSec":47730,"vatLifeSec":47730}
@@ -81,7 +81,7 @@ readEnclosure returns a JSON string representing the Data about the printer but 
 
 ### readHistory
 
-readHistory is the primary data feed provided to graph data coming from the ESParaSite. 
+_readHistory_ is the primary data feed provided to graph data coming from the ESParaSite. 
 
 readHistory provides up to 40 datapoints - live data every 5 seconds for 30 seconds, 30 second averages for 5 minutes, 5 minute averages for 1 hour and 1 hour averages for 12 hours.
 
@@ -108,7 +108,7 @@ Due to the way the HTTP Library and JSON libraries handle chunking data, it is n
 
 ### readI2C
 
-readI2C returns a JSON representing data about the I2C Bus and Sensors attached as below.
+_readI2C_ returns a JSON representing data about the I2C Bus and Sensors attached as below.
 ```json
 {"class":"i2c","sdaPin":"4","sclPin":"5","dhtExist":"1","bmeExist":"1","mlxExist":"1","siExist":"1"}
 ```
@@ -133,7 +133,7 @@ readI2C returns a JSON representing data about the I2C Bus and Sensors attached 
 ```
 ### readFSInfo
 
-readFSInfo is the a data feed provided to list the file system on the ESParaSite.
+_readFSInfo_ is the a data feed provided to list the file system on the ESParaSite.
 
 the format is below:
 ```json
