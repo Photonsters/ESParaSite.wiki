@@ -146,6 +146,9 @@ Due to the way the HTTP Library and JSON libraries handle chunking data, it is n
  var raw = raw.replace(/(\]\[)/g, ","); 
  var data = JSON.parse(raw);
 ```
+**fName** - The filename (up to 32 characters).
+**fSize** - The filesize in Bytes.
+
 ### readFSList
 
 ### resetFEPLife
