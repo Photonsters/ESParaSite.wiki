@@ -132,7 +132,16 @@ readI2C returns a JSON representing data about the I2C Bus and Sensors attached 
 {"lwts":"1592365552","prls":"24342427","scrls":"47730","vatls":"47730","ledls":"47730","castc":"24.75"}
 ```
 ### readFSInfo
+```json
+[{"fName":"foo.txt","fSize":5120},{"fName":"home.html","fSize":493},{"fName":"home.js","fSize":6533}]
+```
+Due to the way the HTTP Library and JSON libraries handle chunking data, it is necessary to run 2 regexes against the output to eliminate extraneous "null" and "][" characters. Here is a Javascript Example:
 
+```javascript
+ var raw = raw.replace(/(null)/g, ""); 
+ var raw = raw.replace(/(\]\[)/g, ","); 
+ var data = JSON.parse(raw);
+```
 ### readFSList
 
 ### resetFEPLife
