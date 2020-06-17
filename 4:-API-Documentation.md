@@ -14,10 +14,10 @@ readAmbient returns a JSON string representing the Ambient Sensor Data as below:
 
 `{"class":"ambient","timestmp":1592332793,"ambTempC":24.33,"ambHumidity":54.38,"ambPressure":1008.47,"ambAltitude":37.79045}`
 
-**timestmp** - the 'timestmp' value is a Unix epoch64 value for the UTC time of the request. <br>
-**ambTempC** - the current ambient temperature in Celsius. <br>
+**timestmp** - The 'timestmp' value is a Unix epoch64 value for the UTC time of the request. <br>
+**ambTempC** - The current ambient temperature in Celsius. <br>
 **ambHumidity** - The relative Humidity as a percentage. <br>
-**ambPressure** - the barometric pressure in millibars (hectopascals). <br>
+**ambPressure** - The barometric pressure in millibars (hectopascals). <br>
 **ambAltitude** - (Currently uncalibrated) altimeter value in metres above sea level. <br>
 
 ### readChamber
@@ -26,7 +26,21 @@ readChamber returns a JSON string representing the Print Chamber Sensor Data as 
 
 `{"class":"chamber","timestmp":1592337706,"cmbTempC":23.7,"cmbHumidity":44.6,"cmbDewpoint":10.94942}`
 
-**timestmp** - the 'timestmp' value is a Unix epoch64 value for the UTC time of the request. <br>
-**cmbTempC** - the current chamber temperature in Celsius. <br>
-**cmbHumidity** - The relative Humidity as a percentage. (this sensor value is highly inaccurate and should not be used.) <br>
+**timestmp** - The 'timestmp' value is a Unix epoch64 value for the UTC time of the request. <br>
+**cmbTempC** - The current chamber temperature in Celsius. <br>
+**cmbHumidity** - The relative Humidity as a percentage. (this sensor value is highly inaccurate and probably should not be used.) <br>
 **cmbDewpoint** - The Print Chamber Dewpoint calculated from the Chamber Temperature and Chamber Humidity. 
+
+###readEeprom
+
+readEeprom returns a JSON string representing the Data stored on the EEPROM chip on the RTC board as below:
+
+`{"class":"eeprom","timestmp":1592354000,"lstwrts":"1592353975","frstonts":"1568023150","eledls":"47730","escrls":"47730","evatls":"47730","lsegaddr":"96"}`
+
+**timestmp** - The 'timestmp' value is a Unix epoch64 value for the UTC time of the request. <br>
+**lstwrts** - The Unix epoch64 value for the UTC timestamp of the last EEPROM Write. <br>
+**frstonts** - The Unix epoch64 value for the UTC timestamp of the first boot of ESParaSite. <br>
+**elesls**  - The lifetime counter for the LED Array (time in seconds the LED has been printing) <br>
+**escrls** - The lifetime counter for the LCD Screen (time in seconds the Screen has been printed with) <br>
+**escrls** - The lifetime counter for the FEP film in the vat (time in seconds the FEP has been printed with) <br>
+**lsegaddr** - The last EEPROM segment written (See Eeprom Layout)
