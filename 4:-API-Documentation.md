@@ -65,7 +65,7 @@ readEnclosure returns a JSON string representing the Data about the printer but 
 
 readHistory is the primary data feed provided to graph data coming from the ESParaSite. 
 
-ESParaSite provides 40 datapoints - live data every 5 seconds for 30 seconds, 30 second data averages for 5 minutes, 5 minute data average for 1 hour and 1 hour averages for 12 hours.
+readHistory provides up to 40 datapoints - live data every 5 seconds for 30 seconds, 30 second averages for 5 minutes, 5 minute averages for 1 hour and 1 hour averages for 12 hours.
 
 the format is below:
 
@@ -76,6 +76,14 @@ Due to the way the HTTP Library and JSON libraries handle chunking data, it is n
 
 ```javascript
  var raw = raw.replace(/(null)/g, ""); 
- var json = raw.replace(/(\]\[)/g, ","); 
- var data = JSON.parse(json);
+ var raw = raw.replace(/(\]\[)/g, ","); 
+ var data = JSON.parse(raw);
 ```
+**ts** - A Unix epoch64 value for the UTC time of the request. <br>
+**at** - The current ambient temperature in Celsius. <br>
+**ah** - The relative ambient Humidity as a percentage. <br>
+**ct** - The current chamber temperature in Celsius. <br>
+**ch** - The relative chamber Humidity as a percentage. <br>
+**lt** - The current LED temperature in Celsius. <br>
+**st** - The current Screen temperature in Celsius. <br>
+**lo** - The current on/off status of the LED Array. <br>
