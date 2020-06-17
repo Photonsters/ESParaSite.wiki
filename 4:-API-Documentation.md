@@ -1,4 +1,4 @@
-_The initial version of the ESParaSite API corresponds to Version 1.1 of ESPAraSite.  It is expected that some thing will change and the changes will be noted inline. _
+_The initial version of the ESParaSite API corresponds to Version 1.1 of ESPAraSite.  It is expected that some thing will change and the changes will be noted inline._
 
 ESParaSite has an API that is accessible by pointing an HTTP client to:
 
