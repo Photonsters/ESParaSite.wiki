@@ -11,9 +11,9 @@ The following arguments are supported:<br>
 ### readAmbient
 
 readAmbient returns a JSON string representing the Ambient Sensor Data as below:<br>
-
-`{"class":"ambient","timestmp":1592332793,"ambTempC":24.33,"ambHumidity":54.38,"ambPressure":1008.47,"ambAltitude":37.79045}`
-
+```json
+{"class":"ambient","timestmp":1592332793,"ambTempC":24.33,"ambHumidity":54.38,"ambPressure":1008.47,"ambAltitude":37.79045}
+```
 **timestmp** - The 'timestmp' value is a Unix epoch64 value for the UTC time of the request. <br>
 **ambTempC** - The current ambient temperature in Celsius. <br>
 **ambHumidity** - The relative Humidity as a percentage. <br>
@@ -23,9 +23,9 @@ readAmbient returns a JSON string representing the Ambient Sensor Data as below:
 ### readChamber
 
 readChamber returns a JSON string representing the Print Chamber Sensor Data as below:
-
-`{"class":"chamber","timestmp":1592337706,"cmbTempC":23.7,"cmbHumidity":44.6,"cmbDewpoint":10.94942}`
-
+```json
+{"class":"chamber","timestmp":1592337706,"cmbTempC":23.7,"cmbHumidity":44.6,"cmbDewpoint":10.94942}
+```
 **timestmp** - The 'timestmp' value is a Unix epoch64 value for the UTC time of the request. <br>
 **cmbTempC** - The current chamber temperature in Celsius. <br>
 **cmbHumidity** - The relative Humidity as a percentage. (this sensor value is highly inaccurate and probably should not be used.) <br>
@@ -35,8 +35,9 @@ readChamber returns a JSON string representing the Print Chamber Sensor Data as 
 
 readEeprom returns a JSON string representing the Data stored on the EEPROM chip on the RTC board as below:
 
-`{"class":"eeprom","timestmp":1592354000,"lstwrts":"1592353975","frstonts":"1568023150","eledls":"47730","escrls":"47730","evatls":"47730","lsegaddr":"96"}`
-
+```json
+{"class":"eeprom","timestmp":1592354000,"lstwrts":"1592353975","frstonts":"1568023150","eledls":"47730","escrls":"47730","evatls":"47730","lsegaddr":"96"}
+```
 **timestmp** - The 'timestmp' value is a Unix epoch64 value for the UTC time of the request. <br>
 **lstwrts** - The Unix epoch64 value for the UTC timestamp of the last EEPROM Write. <br>
 **frstonts** - The Unix epoch64 value for the UTC timestamp of the first boot of ESParaSite. <br>
@@ -49,7 +50,9 @@ readEeprom returns a JSON string representing the Data stored on the EEPROM chip
 
 readEnclosure returns a JSON string representing the Data about the printer but not stored in EEPROM as below:
 
-`{"class":"enclosure","timestmp":1592354948,"caseTempC":24.25,"lifetimeSec":24331798,"scrnLifeSec":47730,"ledLifeSec":47730,"vatLifeSec":47730}`
+```json
+{"class":"enclosure","timestmp":1592354948,"caseTempC":24.25,"lifetimeSec":24331798,"scrnLifeSec":47730,"ledLifeSec":47730,"vatLifeSec":47730}
+```
 
 **timestmp** - The 'timestmp' value is a Unix epoch64 value for the UTC time of the request. <br>
 **caseTempC** - The current temperature inside the printer case - Provided by the temperature sensor on the RTC Module.<br>
@@ -58,6 +61,21 @@ readEnclosure returns a JSON string representing the Data about the printer but 
 **scrnLifeSec** - The lifetime counter for the LCD Screen (time in seconds the Screen has been printed with) _**This is the RAM value, not the EEPROM value and can be up to 30 seconds ahead of the EEPROM Value**_<br>
 **vatLifeSec** - The lifetime counter for the FEP film in the vat (time in seconds the FEP has been printed with) _**This is the RAM value, not the EEPROM value and can be up to 30 seconds ahead of the EEPROM Value**_<br>
 
+### readHistory
 
+readHistory is the primary data feed provided to graph data coming from the ESParaSite. 
 
- 
+ESParaSite provides 40 datapoints - live data every 5 seconds for 30 seconds, 30 second data averages for 5 minutes, 5 minute data average for 1 hour and 1 hour averages for 12 hours.
+
+the format is below:
+
+```json
+[{"ts":1592323427,"at":24.39,"ah":53.74,"ct":23.5,"ch":44.4,"lt":24.21,"st":23.51,"lo":false},{"ts":1592327042,"at":24.34,"ah":53.84,"ct":23.5,"ch":44.5,"lt":24.17,"st":23.47,"lo":false}]
+```
+Due to the way the HTTP Library and JSON libraries handle chunking data, it is necessary to run 2 regexes against the output to eliminate extraneous "null" and "][" characters. Here is a Javascript Example:
+
+```javascript
+ var raw = raw.replace(/(null)/g, ""); 
+ var json = raw.replace(/(\]\[)/g, ","); 
+ var data = JSON.parse(json);
+```
