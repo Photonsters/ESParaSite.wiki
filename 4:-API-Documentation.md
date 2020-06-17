@@ -42,5 +42,22 @@ readEeprom returns a JSON string representing the Data stored on the EEPROM chip
 **frstonts** - The Unix epoch64 value for the UTC timestamp of the first boot of ESParaSite. <br>
 **elesls**  - The lifetime counter for the LED Array (time in seconds the LED has been printing) <br>
 **escrls** - The lifetime counter for the LCD Screen (time in seconds the Screen has been printed with) <br>
-**escrls** - The lifetime counter for the FEP film in the vat (time in seconds the FEP has been printed with) <br>
+**evatls** - The lifetime counter for the FEP film in the vat (time in seconds the FEP has been printed with) <br>
 **lsegaddr** - The last EEPROM segment written (See [ESParaSite--EEPROM-Format](https://github.com/Photonsters/ESParaSite/wiki/ESParaSite--EEPROM-Format))
+
+### readEnclosure
+
+readEnclosure returns a JSON string representing the Data about the printer but not stored in EEPROM as below:
+
+`{"class":"enclosure","timestmp":1592354948,"caseTempC":24.25,"lifetimeSec":24331798,"scrnLifeSec":47730,"ledLifeSec":47730,"vatLifeSec":47730}`
+
+**timestmp** - The 'timestmp' value is a Unix epoch64 value for the UTC time of the request. <br>
+**caseTempC** - The current temperature inside the printer case - Provided by the temperature sensor on the RTC Module.<br>
+**lifetimesec** - The number of seconds since the first boot of ESParaSite. Calculated from the 'frstonts' value in 'readEeprom'.<br>
+**ledLifeSec**  - The lifetime counter for the LED Array (time in seconds the LED has been printing) _**This is the RAM value, not the EEPROM value and can be up to 30 seconds ahead of the EEPROM Value**_<br>
+**scrnLifeSec** - The lifetime counter for the LCD Screen (time in seconds the Screen has been printed with) _**This is the RAM value, not the EEPROM value and can be up to 30 seconds ahead of the EEPROM Value**_<br>
+**vatLifeSec** - The lifetime counter for the FEP film in the vat (time in seconds the FEP has been printed with) _**This is the RAM value, not the EEPROM value and can be up to 30 seconds ahead of the EEPROM Value**_<br>
+
+
+
+ 
