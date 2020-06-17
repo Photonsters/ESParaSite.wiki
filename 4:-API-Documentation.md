@@ -38,7 +38,7 @@ readCurrent is a point-in-time data feed provided for graphing and capturing dat
 the format is below:
 
 ```json
-{"ts":1592323427,"at":24.39,"ah":53.74,"ct":23.5,"ch":44.4,"lt":24.21,"st":23.51,"lo":false}
+{"class":"current","ts":1592362698,"at":24.4,"ah":54.88,"ct":23.7,"ch":45,"lt":24.23,"st":23.51,"lo":0}
 ```
 **ts** - A Unix epoch64 value for the UTC time of the request. <br>
 **at** - The current ambient temperature in Celsius. <br>
