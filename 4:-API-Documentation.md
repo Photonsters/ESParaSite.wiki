@@ -15,24 +15,24 @@ The following arguments are supported:<br>
 
 _readAmbient_ returns a JSON string representing the Ambient Sensor data as below:<br>
 ```json
-{"class":"ambient","timestmp":1592332793,"ambTempC":24.33,"ambHumidity":54.38,"ambPressure":1008.47,"ambAltitude":37.79045}
+{"class":"ambient","timestamp":1592332793,"ambTempC":24.33,"ambHumid":54.38,"ambPres":1008.47,"ambAlt":37.79045}
 ```
-**timestmp** - The 'timestmp' value is a Unix epoch64 value for the UTC time of the request. <br>
+**timestamp** - The 'timestamp' value is a Unix epoch64 value for the UTC time of the request. <br>
 **ambTempC** - The current ambient temperature in Celsius. <br>
-**ambHumidity** - The relative Humidity as a percentage. <br>
-**ambPressure** - The barometric pressure in millibars (hectopascals). <br>
-**ambAltitude** - (Currently uncalibrated) altimeter value in metres above sea level. <br>
+**ambHumid** - The relative Humidity as a percentage. <br>
+**ambPres** - The barometric pressure in millibars (hectopascals). <br>
+**ambAlt** - (Currently uncalibrated) altimeter value in metres above sea level. <br>
 
 ### readChamber
 
 _readChamber_ returns a JSON string representing the Print Chamber Sensor data as below:
 ```json
-{"class":"chamber","timestmp":1592337706,"cmbTempC":23.7,"cmbHumidity":44.6,"cmbDewpoint":10.94942}
+{"class":"chamber","timestamp":1592337706,"cmbTempC":23.7,"cmbHumid":44.6,"cmbDewPt":10.94942}
 ```
-**timestmp** - The 'timestmp' value is a Unix epoch64 value for the UTC time of the request. <br>
+**timestamp** - The 'timestamp' value is a Unix epoch64 value for the UTC time of the request. <br>
 **cmbTempC** - The current chamber temperature in Celsius. <br>
-**cmbHumidity** - The relative Humidity as a percentage. (this sensor value is highly inaccurate and probably should not be used.) <br>
-**cmbDewpoint** - The Print Chamber Dewpoint calculated from the Chamber Temperature and Chamber Humidity. 
+**cmbHumid** - The relative Humidity as a percentage. (this sensor value is highly inaccurate and probably should not be used.) <br>
+**cmbDewPt** - The Print Chamber Dewpoint calculated from the Chamber Temperature and Chamber Humidity. 
 
 ### readCurrent
 
@@ -57,36 +57,35 @@ the format is below:
 _readEeprom_ returns a JSON string representing the data stored on the EEPROM chip on the RTC board as below:
 
 ```json
-{"class":"eeprom","timestmp":1592354000,"lstwrts":"1592353975","frstonts":"1568023150","eledls":"47730","escrls":"47730","evatls":"47730","lsegaddr":"96"}
+{"class":"eeprom","timestamp":1592354000,"lastWrtTS":"1592353975","firstOnTS":"1568023150","eprmLedLS":"47730","eprmScrLS":"47730","eprmVatLS":"47730","lastSegAddr":"96"}
 ```
-**timestmp** - The 'timestmp' value is a Unix epoch64 value for the UTC time of the request. <br>
-**lstwrts** - The Unix epoch64 value for the UTC timestamp of the last EEPROM Write. <br>
-**frstonts** - The Unix epoch64 value for the UTC timestamp of the first boot of ESParaSite. <br>
-**elesls**  - The lifetime counter for the LED Array (time in seconds the LED has been printing) <br>
-**escrls** - The lifetime counter for the LCD Screen (time in seconds the Screen has been printed with) <br>
-**evatls** - The lifetime counter for the FEP film in the vat (time in seconds the FEP has been printed with) <br>
-**lsegaddr** - The last EEPROM segment written (See [ESParaSite--EEPROM-Format](https://github.com/Photonsters/ESParaSite/wiki/ESParaSite--EEPROM-Format))
+**timestamp** - The 'timestamp' value is a Unix epoch64 value for the UTC time of the request. <br>
+**lastWrtTS** - The Unix epoch64 value for the UTC timestamp of the last EEPROM Write. <br>
+**firstOnTS** - The Unix epoch64 value for the UTC timestamp of the first boot of ESParaSite. <br>
+**eprmLedLS**  - The lifetime counter for the LED Array (time in seconds the LED has been printing) <br>
+**eprmScrLS** - The lifetime counter for the LCD Screen (time in seconds the Screen has been printed with) <br>
+**eprmVatLS** - The lifetime counter for the film in the vat (time in seconds the film has been printed with) <br>
+**lastSegAddr** - The last EEPROM segment written (See [ESParaSite--EEPROM-Format](https://github.com/Photonsters/ESParaSite/wiki/ESParaSite--EEPROM-Format))
 
 ### readEnclosure
 
 _readEnclosure_ returns a JSON string representing the Data about the printer but not stored in EEPROM as below:
 
 ```json
-{"class":"enclosure","timestmp":1592354948,"caseTempC":24.25,"lifetimeSec":24331798,"scrnLifeSec":47730,"ledLifeSec":47730,"vatLifeSec":47730}
+{"class":"enclosure","timestamp":1592354948,"caseTempC":24.25,"printerLS":24331798,"curScrLS":47730,"curLedLS":47730,"curVatLS":47730}
 ```
-
-**timestmp** - The 'timestmp' value is a Unix epoch64 value for the UTC time of the request. <br>
+**timestamp** - The 'timestamp' value is a Unix epoch64 value for the UTC time of the request. <br>
 **caseTempC** - The current temperature inside the printer case - Provided by the temperature sensor on the RTC Module.<br>
-**lifetimesec** - The number of seconds since the first boot of ESParaSite. Calculated from the 'frstonts' value in 'readEeprom'.<br>
-**ledLifeSec**  - The lifetime counter for the LED Array (time in seconds the LED has been printing) _This is the RAM value, not the EEPROM value and can be up to 30 seconds ahead of the EEPROM Value_<br>
-**scrnLifeSec** - The lifetime counter for the LCD Screen (time in seconds the Screen has been printed with) _This is the RAM value, not the EEPROM value and can be up to 30 seconds ahead of the EEPROM Value_<br>
-**vatLifeSec** - The lifetime counter for the FEP film in the vat (time in seconds the FEP has been printed with) _This is the RAM value, not the EEPROM value and can be up to 30 seconds ahead of the EEPROM Value_<br>
+**printerLS** - The number of seconds since the first boot of ESParaSite. Calculated from the 'firstOnTS' value in 'readEeprom'.<br>
+**curLedLS**  - The lifetime counter for the LED Array (time in seconds the LED has been printing) _This is the RAM value, not the EEPROM value and can be up to 30 seconds ahead of the EEPROM Value_<br>
+**curScrLS** - The lifetime counter for the LCD Screen (time in seconds the Screen has been printed with) _This is the RAM value, not the EEPROM value and can be up to 30 seconds ahead of the EEPROM Value_<br>
+**curVatLS** - The lifetime counter for the FEP film in the vat (time in seconds the FEP has been printed with) _This is the RAM value, not the EEPROM value and can be up to 30 seconds ahead of the EEPROM Value_<br>
 
 ### readHistory
 
 _readHistory_ is the primary data feed provided to graph data coming from the ESParaSite. 
 
-readHistory provides up to 40 datapoints - live data every 5 seconds for 30 seconds, 30 second averages for 5 minutes, 5 minute averages for 1 hour and 1 hour averages for 12 hours.
+_readHistory_ provides up to 40 datapoints - live data every 5 seconds for 30 seconds, 30 second averages for 5 minutes, 5 minute averages for 1 hour and 1 hour averages for 12 hours.
 
 the format is below:
 
@@ -117,20 +116,20 @@ _readI2C_ returns a JSON string representing data about the I2C Bus and Sensors 
 ```
 **sdaPin** - The ESP8266 GPIO pin assigned to SDA (Serial Data) <br>
 **sclPin** - THe ESP8266 GPIO pin assigned to SCL (Serial Clock) <br>
-**dhtExist** - a flag set at boot that indicates if a DHT12 Temperature Sensor (Chamber Sensor) is attached. <br>
-**bmeExist** - a flag set at boot that indicates if a BME280 Temperature Sensor (Ambient Sensor) is attached. <br>
-**mlxExist** - a flag set at boot that indicates if a MLX90164 Temperature Sensor (Optics Sensor) is attached. <br>
-**siExist** - a flag set at boot that indicates if an SI1145 UV Sensor is attached. <br>
+**dhtExist** - a flag set at boot that indicates if a DHT12 Temperature Sensor (Chamber Sensor) is attached and responding. <br>
+**bmeExist** - a flag set at boot that indicates if a BME280 Temperature Sensor (Ambient Sensor) is attached and responding. <br>
+**mlxExist** - a flag set at boot that indicates if a MLX90164 Temperature Sensor (Optics Sensor) is attached and responding. <br>
+**siExist** - a flag set at boot that indicates if an SI1145 UV Sensor is attached and responding. <br>
 
 ### readNetwork
 
 _readNetwork_ returns a JSON string representing data about the ESParaSite's Networking configuration
 ```json
-{"ssid":"wifinetwork","rssi":"-59","ipaddr":"192.168.0.106","mdnsS":"1","mdnsN":"esparasite"}
+{"class":"network","ssid":"wifinetwork","rssi":"-59","ipAddr":"192.168.0.106","mdnsS":"1","mdnsN":"esparasite"}
 ```
 **ssid** - The SSID of the currently connected WiFi network. <br>
 **rssi** - The RSSI signal strength in dB for the ESP8266's WiFi. <br>
-**ipaddr** - The IP address of the ESParaSite. <br>
+**ipAddr** - The IP address of the ESParaSite. <br>
 **mdnsS** - Boolean integer value which indicates if mDNS is enabled. <br> 
 **mdnsN** - The mDNS name of the ESParasite. _<mdnsname>.local_ <br>
 
@@ -138,14 +137,14 @@ _readNetwork_ returns a JSON string representing data about the ESParaSite's Net
 
 _readOptics_ returns a JSON string representing the data from the IR temperature Sensor and the UV sensor as below:
 ```json
-{"class":"optics","timestamp":1592365541,"uvIndex":0.02,"visible":261,"infrared":255,"ledTempC":24.43,"scrnTempC":23.79}
+{"class":"optics","timestamp":1592365541,"uvIndex":0.02,"visLux":261,"irLux":255,"ledTempC":24.43,"scrTempC":23.79}
 ```
 **timestamp** - The 'timestamp' value is a Unix epoch64 value for the UTC time of the request. <br>
-**uvIndex** - The UV Index observed in the path of the LED array <br>
-**visible** - The raw visible light reading in lux (See SI1145 datasheet) <br>
-**infrared** - The raw infrared light reading in lux (See SI1145 datasheet) <br>
+**uvIdx** - The UV Index observed in the path of the LED array <br>
+**visLux** - The raw visible light reading in lux (See SI1145 datasheet) <br>
+**irLux** - The raw infrared light reading in lux (See SI1145 datasheet) <br>
 **ledTempC** - The temperature at the LED array in Celsius. <br>
-**scrnTempC** - The Temperature of the LCD Screen in Celsius. <br>
+**scrTempC** - The Temperature of the LCD Screen in Celsius. <br>
 
 ### readStatus
 ```json
