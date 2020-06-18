@@ -123,9 +123,17 @@ _readI2C_ returns a JSON string representing data about the I2C Bus and Sensors 
 **siExist** - a flag set at boot that indicates if an SI1145 UV Sensor is attached. <br>
 
 ### readNetwork
+
+_readNetwork_ returns a JSON string representing data about the ESParaSite's Networking configuration
 ```json
 {"ssid":"wifinetwork","rssi":"-59","ipaddr":"192.168.0.106","mdnsS":"1","mdnsN":"esparasite"}
 ```
+**ssid** - The SSID of the currently connected WiFi network
+**rssi** - The RSSI signal strength in dB for the ESP8266's WiFi
+**ipaddr** - The IP address of the ESParaSite.
+**mdnsS** - Boolean integer value which indicates if mDNS is enabled 
+**mdnsN** - The mDNS name of the ESParasite. _<mdnsname>.local_
+
 ### readOptics
 ```json
 {"class":"optics","timestamp":1592365541,"uvIndex":0.02,"visible":261,"infrared":255,"ledTempC":24.43,"scrnTempC":23.79}
@@ -136,7 +144,11 @@ _readI2C_ returns a JSON string representing data about the I2C Bus and Sensors 
 ```
 ### readFSInfo
 
-_readFSInfo_ is the data feed provided to list the file system on the ESParaSite.
+
+
+### readFSList
+
+_readFSList_ is the data feed provided to list the file system on the ESParaSite.
 
 the format is below:
 ```json
@@ -151,9 +163,6 @@ Due to the way the HTTP Library and JSON libraries handle chunking data, it is n
 ```
 **fName** - The filename (up to 32 characters).<br>
 **fSize** - The filesize in Bytes.<br>
-
-### readFSList
-
 ### resetFEPLife
 
 ### resetScreenLife
