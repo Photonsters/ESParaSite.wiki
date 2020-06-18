@@ -1,5 +1,5 @@
 # ESParaSite API
-_Note: The initial version of the ESParaSite API corresponds to Version 1.1 of ESPAraSite.  It is expected that some thing will change and the changes will be noted inline._
+_Note: The initial version of the ESParaSite API corresponds to Version 1.1 of ESParaSite.  It is expected that some things will change and the changes will be noted inline along with the versions that the change occurs in._
 
 ESParaSite has an API that is accessible by pointing an HTTP client to:
 
@@ -69,7 +69,7 @@ _readEeprom_ returns a JSON string representing the data stored on the EEPROM ch
 
 ### readEnclosure
 
-_readEnclosure_ returns a JSON string representing the Data about the printer but not stored in EEPROM as below:
+_readEnclosure_ returns a JSON string representing current data about the printer but not stored in EEPROM as below:
 
 ```json
 {"class":"enclosure","timestamp":1592354948,"caseTempC":24.25,"printerLS":24331798,"curScrLS":47730,"curLedLS":47730,"curVatLS":47730}
@@ -80,6 +80,32 @@ _readEnclosure_ returns a JSON string representing the Data about the printer bu
 **curLedLS**  - The lifetime counter for the LED Array (time in seconds the LED has been printing) _This is the RAM value, not the EEPROM value and can be up to 30 seconds ahead of the EEPROM Value_<br>
 **curScrLS** - The lifetime counter for the LCD Screen (time in seconds the Screen has been printed with) _This is the RAM value, not the EEPROM value and can be up to 30 seconds ahead of the EEPROM Value_<br>
 **curVatLS** - The lifetime counter for the FEP film in the vat (time in seconds the FEP has been printed with) _This is the RAM value, not the EEPROM value and can be up to 30 seconds ahead of the EEPROM Value_<br>
+
+### readFSInfo
+_readFsInfo_ returns a JSON string representing the status of the LittleFS filesystem of the ESP8266 as below:
+```json
+{"tFsB":3121152,"uFsB":1245184}
+```
+**tFsB** - Total Filesystem size in bytes <br>
+**uFsB** - Filesystem Used space in bytes <br>
+
+### readFSList
+
+_readFSList_ is the data feed provided to list the file system on the ESParaSite.
+
+the format is below:
+```json
+[{"fName":"foo.txt","fSize":5120},{"fName":"home.html","fSize":493},{"fName":"home.js","fSize":6533}]
+```
+Due to the way the HTTP and JSON libraries handle chunking data, it is necessary to run 2 regexes against the output to eliminate extraneous "null" and "][" characters. Here is a Javascript Example:
+
+```javascript
+ var raw = raw.replace(/(null)/g, ""); 
+ var raw = raw.replace(/(\]\[)/g, ","); 
+ var data = JSON.parse(raw);
+```
+**fName** - The filename (up to 32 characters).<br>
+**fSize** - The filesize in Bytes.<br>
 
 ### readHistory
 
@@ -92,7 +118,7 @@ the format is below:
 ```json
 [{"ts":1592323427,"at":24.39,"ah":53.74,"ct":23.5,"ch":44.4,"lt":24.21,"st":23.51,"lo":false},{"ts":1592327042,"at":24.34,"ah":53.84,"ct":23.5,"ch":44.5,"lt":24.17,"st":23.47,"lo":false}]
 ```
-Due to the way the HTTP Library and JSON libraries handle chunking data, it is necessary to run 2 regexes against the output to eliminate extraneous "null" and "][" characters. Here is a Javascript Example:
+Due to the way the HTTP and JSON libraries handle chunking data, it is necessary to run 2 regexes against the output to eliminate extraneous "null" and "][" characters. Here is a Javascript Example:
 
 ```javascript
  var raw = raw.replace(/(null)/g, ""); 
@@ -135,7 +161,7 @@ _readNetwork_ returns a JSON string representing data about the ESParaSite's Net
 
 ### readOptics
 
-_readOptics_ returns a JSON string representing the data from the IR temperature Sensor and the UV sensor as below:
+_readOptics_ returns a JSON string representing data from the IR temperature Sensor and the UV sensor as below:
 ```json
 {"class":"optics","timestamp":1592365541,"uvIndex":0.02,"visLux":261,"irLux":255,"ledTempC":24.43,"scrTempC":23.79}
 ```
@@ -147,34 +173,41 @@ _readOptics_ returns a JSON string representing the data from the IR temperature
 **scrTempC** - The Temperature of the LCD Screen in Celsius. <br>
 
 ### readStatus
+
+_readStatus_ returns a JSON string representing data used to create the Status Page of the GUI as below:
 ```json
 {"lwts":"1592365552","prls":"24342427","scrls":"47730","vatls":"47730","ledls":"47730","castc":"24.75"}
 ```
-### readFSInfo
-```json
-{"tfsb":3121152,"ufsb":1245184}
-```
-### readFSList
+**lwts** - The Unix epoch64 value for the UTC timestamp of the last EEPROM Write. <br>
+**prls** - The lifetime counter for the printer (time in seconds the ESParaSite has been running). <br>
+**ledls**  - The lifetime counter for the LED Array (time in seconds the LED has been printing) <br>
+**scrls** - The lifetime counter for the LCD Screen (time in seconds the Screen has been printed with) <br>
+**vatls** - The lifetime counter for the film in the vat (time in seconds the film has been printed with) <br>
+**castc** - The current temperature inside the printer case - Provided by the temperature sensor on the RTC Module.<br>
 
-_readFSList_ is the data feed provided to list the file system on the ESParaSite.
+### resetLedLife
 
-the format is below:
-```json
-[{"fName":"foo.txt","fSize":5120},{"fName":"home.html","fSize":493},{"fName":"home.js","fSize":6533}]
-```
-Due to the way the HTTP Library and JSON libraries handle chunking data, it is necessary to run 2 regexes against the output to eliminate extraneous "null" and "][" characters. Here is a Javascript Example:
+_resetLedLife_ - is an api call created to allow for resetting the LED life counter.  
 
-```javascript
- var raw = raw.replace(/(null)/g, ""); 
- var raw = raw.replace(/(\]\[)/g, ","); 
- var data = JSON.parse(raw);
-```
-**fName** - The filename (up to 32 characters).<br>
-**fSize** - The filesize in Bytes.<br>
-### resetFEPLife
+It must be passed an argument _reset=true_ in order to perform the reset. Example:
+`http://esparasite.local/api?resetLedLife=&reset=true`
 
 ### resetScreenLife
 
-### resetScreenLife
+_resetScreenLife_ - is an api call created to allow for resetting the Screen life counter.  
+
+It must be passed an argument _reset=true_ in order to perform the reset. Example:
+`http://esparasite.local/api?resetScreenLife=&reset=true`
+
+### resetVatLife
+
+_resetVatLife_ - is an api call created to allow for resetting the Vat life counter.  
+
+It must be passed an argument _reset=true_ in order to perform the reset. Example:
+`http://esparasite.local/api?resetVatLife=&reset=true`
 
 ### setRtcClock
+_setRtcClock_ - is an api call created to allow for resetting the RTC Clock.  
+
+It must be passed an argument _timestamp=\<epoch64\>_ in order to perform the reset. Example:
+`http://esparasite.local/api?setRtcClock=&timestamp=1592449472`
