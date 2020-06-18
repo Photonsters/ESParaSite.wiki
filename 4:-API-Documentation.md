@@ -128,24 +128,33 @@ _readNetwork_ returns a JSON string representing data about the ESParaSite's Net
 ```json
 {"ssid":"wifinetwork","rssi":"-59","ipaddr":"192.168.0.106","mdnsS":"1","mdnsN":"esparasite"}
 ```
-**ssid** - The SSID of the currently connected WiFi network
-**rssi** - The RSSI signal strength in dB for the ESP8266's WiFi
-**ipaddr** - The IP address of the ESParaSite.
-**mdnsS** - Boolean integer value which indicates if mDNS is enabled 
-**mdnsN** - The mDNS name of the ESParasite. _<mdnsname>.local_
+**ssid** - The SSID of the currently connected WiFi network. <br>
+**rssi** - The RSSI signal strength in dB for the ESP8266's WiFi. <br>
+**ipaddr** - The IP address of the ESParaSite. <br>
+**mdnsS** - Boolean integer value which indicates if mDNS is enabled. <br> 
+**mdnsN** - The mDNS name of the ESParasite. _<mdnsname>.local_ <br>
 
 ### readOptics
+
+_readOptics_ returns a JSON string representing the data from the IR temperature Sensor and the UV sensor as below:
 ```json
 {"class":"optics","timestamp":1592365541,"uvIndex":0.02,"visible":261,"infrared":255,"ledTempC":24.43,"scrnTempC":23.79}
 ```
+**timestamp** - The 'timestamp' value is a Unix epoch64 value for the UTC time of the request. <br>
+**uvIndex** - The UV Index observed in the path of the LED array <br>
+**visible** - The raw visible light reading in lux (See SI1145 datasheet) <br>
+**infrared** - The raw infrared light reading in lux (See SI1145 datasheet) <br>
+**ledTempC** - The temperature at the LED array in Celsius. <br>
+**scrnTempC** - The Temperature of the LCD Screen in Celsius. <br>
+
 ### readStatus
 ```json
 {"lwts":"1592365552","prls":"24342427","scrls":"47730","vatls":"47730","ledls":"47730","castc":"24.75"}
 ```
 ### readFSInfo
-
-
-
+```json
+{"tfsb":3121152,"ufsb":1245184}
+```
 ### readFSList
 
 _readFSList_ is the data feed provided to list the file system on the ESParaSite.
