@@ -15,7 +15,14 @@ The following arguments are supported:<br>
 
 _readAmbient_ returns a JSON string representing the Ambient Sensor data as below:<br>
 ```json
-{"class":"ambient","timestamp":1592332793,"ambTempC":24.33,"ambHumid":54.38,"ambPres":1008.47,"ambAlt":37.79045}
+{
+    "class": "ambient",
+    "timestamp": 443,
+    "ambTempC": 25.24,
+    "ambHumid": 56.58,
+    "ambPres": 1005.35,
+    "ambAlt": 63.89922
+}
 ```
 **timestamp** - The 'timestamp' value is a Unix epoch64 value for the UTC time of the request. <br>
 **ambTempC** - The current ambient temperature in Celsius. <br>
@@ -27,7 +34,13 @@ _readAmbient_ returns a JSON string representing the Ambient Sensor data as belo
 
 _readChamber_ returns a JSON string representing the Print Chamber Sensor data as below:
 ```json
-{"class":"chamber","timestamp":1592337706,"cmbTempC":23.7,"cmbHumid":44.6,"cmbDewPt":10.94942}
+{
+    "class": "chamber",
+    "timestamp": 467,
+    "cmbTempC": 24.5,
+    "cmbHumid": 47.3,
+    "cmbDewPt": 12.56711
+}
 ```
 **timestamp** - The 'timestamp' value is a Unix epoch64 value for the UTC time of the request. <br>
 **cmbTempC** - The current chamber temperature in Celsius. <br>
@@ -41,7 +54,7 @@ _readCurrent_ returns a JSON string representing a point-in-time data feed, prov
 the format is below:
 
 ```json
-{"class":"current","ts":1592362698,"at":24.4,"ah":54.88,"ct":23.7,"ch":45,"lt":24.23,"st":23.51,"lo":0}
+{"ts":1592362698,"at":24.4,"ah":54.88,"ct":23.7,"ch":45,"lt":24.23,"st":23.51,"lo":0}
 ```
 **ts** - A Unix epoch64 value for the UTC time of the request. <br>
 **at** - The current ambient temperature in Celsius. <br>
@@ -57,7 +70,16 @@ the format is below:
 _readEeprom_ returns a JSON string representing the data stored on the EEPROM chip on the RTC board as below:
 
 ```json
-{"class":"eeprom","timestamp":1592354000,"lastWrtTS":"1592353975","firstOnTS":"1568023150","eprmLedLS":"47730","eprmScrLS":"47730","eprmVatLS":"47730","lastSegAddr":"96"}
+{
+    "class": "eeprom",
+    "timestamp": 548,
+    "lastWrtTS": 544,
+    "firstOnTS": 0,
+    "eprmLedLS": 47730,
+    "eprmScrLS": 47730,
+    "eprmFepLS": 47730,
+    "lastSegAddr": 64
+}
 ```
 **timestamp** - The 'timestamp' value is a Unix epoch64 value for the UTC time of the request. <br>
 **lastWrtTS** - The Unix epoch64 value for the UTC timestamp of the last EEPROM Write. <br>
@@ -72,7 +94,15 @@ _readEeprom_ returns a JSON string representing the data stored on the EEPROM ch
 _readEnclosure_ returns a JSON string representing current data about the printer but not stored in EEPROM as below:
 
 ```json
-{"class":"enclosure","timestamp":1592354948,"caseTempC":24.25,"printerLS":24331798,"curScrLS":47730,"curLedLS":47730,"curVatLS":47730}
+{
+    "class": "enclosure",
+    "timestamp": 570,
+    "caseTempC": 25.25,
+    "printerLS": 570,
+    "curScrLS": 47730,
+    "curLedLS": 47730,
+    "curVatLS": 47730
+}
 ```
 **timestamp** - The 'timestamp' value is a Unix epoch64 value for the UTC time of the request. <br>
 **caseTempC** - The current temperature inside the printer case - Provided by the temperature sensor on the RTC Module.<br>
@@ -84,7 +114,11 @@ _readEnclosure_ returns a JSON string representing current data about the printe
 ### readFSInfo
 _readFsInfo_ returns a JSON string representing the status of the LittleFS filesystem of the ESP8266 as below:
 ```json
-{"tFsB":3121152,"uFsB":1245184}
+{
+    "class": "fsInfo",
+    "tfsB": 3121152,
+    "ufsB": 1245184
+}
 ```
 **tFsB** - Total Filesystem size in bytes <br>
 **uFsB** - Filesystem Used space in bytes <br>
@@ -138,7 +172,15 @@ Due to the way the HTTP and JSON libraries handle chunking data, it is necessary
 
 _readI2C_ returns a JSON string representing data about the I2C Bus and Sensors attached as below.
 ```json
-{"class":"i2c","sdaPin":"4","sclPin":"5","dhtExist":"1","bmeExist":"1","mlxExist":"1","siExist":"1"}
+{
+    "class": "i2c",
+    "sdaPin": 4,
+    "sclPin": 5,
+    "dhtExist": true,
+    "bmeExist": true,
+    "mlxExist": true,
+    "siExist": true
+}
 ```
 **sdaPin** - The ESP8266 GPIO pin assigned to SDA (Serial Data) <br>
 **sclPin** - THe ESP8266 GPIO pin assigned to SCL (Serial Clock) <br>
@@ -151,7 +193,14 @@ _readI2C_ returns a JSON string representing data about the I2C Bus and Sensors 
 
 _readNetwork_ returns a JSON string representing data about the ESParaSite's Networking configuration
 ```json
-{"class":"network","ssid":"wifinetwork","rssi":"-59","ipAddr":"192.168.0.106","mdnsS":"1","mdnsN":"esparasite"}
+{
+    "class": "network",
+    "ssid": "mxbnet",
+    "rssi": "-62",
+    "ipAddr": "172.16.0.106",
+    "mdnsS": "1",
+    "mdnsN": "esparasite"
+}
 ```
 **ssid** - The SSID of the currently connected WiFi network. <br>
 **rssi** - The RSSI signal strength in dB for the ESP8266's WiFi. <br>
@@ -163,7 +212,15 @@ _readNetwork_ returns a JSON string representing data about the ESParaSite's Net
 
 _readOptics_ returns a JSON string representing data from the IR temperature Sensor and the UV sensor as below:
 ```json
-{"class":"optics","timestamp":1592365541,"uvIndex":0.02,"visLux":261,"irLux":255,"ledTempC":24.43,"scrTempC":23.79}
+{
+    "class": "optics",
+    "timestamp": 726,
+    "uvIdx": 0.02,
+    "visLux": 260,
+    "irLux": 255,
+    "ledTempC": 25.15,
+    "scrTempC": 24.65
+}
 ```
 **timestamp** - The 'timestamp' value is a Unix epoch64 value for the UTC time of the request. <br>
 **uvIdx** - The UV Index observed in the path of the LED array <br>
