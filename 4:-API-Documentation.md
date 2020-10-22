@@ -141,7 +141,7 @@ Due to the way the HTTP and JSON libraries handle chunking data, it is necessary
 **fName** - The filename (up to 32 characters).<br>
 **fSize** - The filesize in Bytes.<br>
 
-### readHistory
+### readGraphData
 
 _readHistory_ is the primary data feed provided to graph data coming from the ESParaSite. 
 
