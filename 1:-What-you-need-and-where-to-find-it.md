@@ -1,5 +1,5 @@
 ## Components needed
-### The Current Hardware Necessary to assemble an ESParaSite (v0.4)
+### The Current Hardware Necessary to assemble an ESParaSite (v1.1)
 
 _While Amazon has a pretty decent selection of these parts in the US  and can get most of them to you quickly if you have Prime, many if not most will cost 2x-5x what you can get them off of AliExpress or Ebay for.  I purchased off of Amazon for speed but would suggest an alternate, if you can afford to wait 2-4 weeks for your parts to arrive. -DMM_
 
@@ -7,7 +7,10 @@ _**NOTE: Please be careful as some components can have multiple names, please fo
 
 ***
 Shopping List:
-* 1 - NodeMCU/Mini NodeMcu Lua 4M Bytes WLAN WIFI Internet Development Board Base on ESP8266 ESP-12F
+* 1 - ESP32-DevKitC core Board ESP32 Development Board ESP32-WROOM-32U 
+-OR-
+* 1 - NodeMCU/Mini NodeMcu Lua 4M Bytes WLAN WIFI Internet Development Board Based on ESP8266 ESP-12F
+
 * 1 - DHT12 Digital Temperature & Humidity Sensor 
 * 1 - MLX90614ESF Non-contact Infrared Temperature Sensor Module
 * 1 - DS3231 RTC Real-Time Clock w/ AT24C32 I2C EEPROM Memory Module
@@ -20,29 +23,17 @@ Shopping List:
 
 Alternative ESP8266 Boards - 
 _In future ESParaSite versions, some features may be restricted based on the Flash available onboard the Module_
-* ESP-01S ESP8266 Serial Wireless WiFi Transceiver Receiver Module 512kB SPI Flash (Blue Board) [will have reduced functionality due to limited flash]
-* ESP-01S ESP8266 Serial Wireless WiFi Transceiver Receiver Module 1MB SPI Flash (Black Board) [will have reduced functionality due to limited flash]
 * ESP12E/F ESP8266 ESP-12E ESP12E WiFi Wireless Transceiver Wireless WiFi Module Development Board LWIP AP+STA for Arduino
 * you can use this board to adapt a surface mount ESP12E/F to an ESP01-S socket <https://www.tindie.com/products/gumslone/esp-07-or-esp-12-to-a-super-esp-01-converter-board/>
 * NodeMCU/Mini NodeMcu Lua 4M Bytes WLAN WIFI Internet Development Board Base on ESP8266 ESP-12F
 * WeMos D1 Mini NodeMCU Lua ESP-12 WeMos D1 Mini WIFI 4M Bytes Development Board Module ESP8266
 
 ---
-### ESP-01S
-**ESP-01S ESP8266 Serial Wireless WiFi Transceiver Receiver Module 1MB SPI Flash DC3.0-3.6V**
-
-Amazon US Search
-https://www.amazon.com/s?k=esp-01s&ref=nb_sb_noss_1
-
-AliExpress Search
-https://www.aliexpress.com/wholesale?catId=0&initiative_id=SB_20190401100652&SearchText=ESP-01s
-
-Sparkfun
-https://www.sparkfun.com/products/13678
-
-What DocMadmag Bought
-https://www.amazon.com/Makerfocus-ESP8266-Wireless-Transceiver-Compatible/dp/B01EA3UJJ4/ref=sr_1_3?keywords=esp-01s&qid=1554141809&s=gateway&sr=8-3
-
+### ESP32
+https://www.amazon.com/gp/product/B07Q576VWZ/
+---
+### ESP8266
+https://www.amazon.com/HiLetgo-Internet-Development-Wireless-Micropython/dp/B010N1SPRK/
 ---
 ### MLX90614ESF GY-906
 **GY-906 MLX90614ESF Non-contact Infrared Temperature Sensor Module IIC I2C Serial**
