@@ -31,11 +31,11 @@ _In future ESParaSite versions, some features may be restricted based on the Fla
 ---
 ### ESP32
 
-# https://www.amazon.com/gp/product/B07Q576VWZ/
+#### https://www.amazon.com/gp/product/B07Q576VWZ/
 ---
 ### ESP8266
 
-# https://www.amazon.com/HiLetgo-Internet-Development-Wireless-Micropython/dp/B010N1SPRK/
+#### https://www.amazon.com/HiLetgo-Internet-Development-Wireless-Micropython/dp/B010N1SPRK/
 ---
 ### MLX90614ESF GY-906
 **GY-906 MLX90614ESF Non-contact Infrared Temperature Sensor Module IIC I2C Serial**
